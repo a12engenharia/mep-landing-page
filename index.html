@@ -18,58 +18,42 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500..800;1,9..144,500..800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css">
 <style>
-  :root{
-    --night:#14110F;
-    --cream:#F6F1E8;
-    --cream-2:#ECE4D6;
-    --ink:#1A1714;
-    --ink-2:#5E574F;
-    --ink-3:#958C80;
-    --orange:#FF6A2B;
-    --orange-2:#FF8A57;
-    --green:#1FAF6B;
-    --serif:'Fraunces', Georgia, serif;
-    --sans:'Manrope', -apple-system, sans-serif;
-    --r-xl:28px; --r-lg:20px; --r-md:14px;
-  }
-  *{box-sizing:border-box;}
-  html{-webkit-text-size-adjust:100%; scroll-behavior:smooth;}
-  body{ margin:0; font-family:var(--sans); color:var(--ink); -webkit-font-smoothing:antialiased; line-height:1.5; background:var(--night); }
-  @media(min-width:560px){ body{ background:radial-gradient(1200px 600px at 50% -10%, #3A2A20 0%, var(--night) 60%); } }
-  a{ color:inherit; text-decoration:none; }
-  p,h1,h2,h3{ margin:0; }
-  button{ font:inherit; cursor:pointer; }
-  .app{ max-width:480px; margin:0 auto; background:var(--cream); min-height:100vh; overflow:hidden; }
-  @media(min-width:560px){ .app{ margin:28px auto; border-radius:var(--r-xl); box-shadow:0 40px 80px -30px rgba(0,0,0,0.7); } }
-
   /* HERO */
-  .hero{ position:relative; min-height:660px; display:flex; flex-direction:column; justify-content:space-between; color:#fff; padding:32px 22px 26px; isolation:isolate; }
-  .hero > img{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:center 22%; z-index:-2; }
-  .hero::before{ content:""; position:absolute; inset:0; z-index:-1;
-    background:linear-gradient(180deg, rgba(20,17,15,0.85) 0%, rgba(20,17,15,0.35) 30%, rgba(20,17,15,0) 46%, rgba(20,17,15,0.85) 74%, var(--night) 100%); }
-  .hero h1{ font-family:var(--serif); font-weight:600; font-size:29px; line-height:1.13; letter-spacing:-0.01em; text-align:center; }
+  .hero{ position:relative; background:var(--night); color:#fff; isolation:isolate; overflow:hidden; }
+  .hero-grid{ display:flex; flex-direction:column; padding-bottom:40px; }
+  .hero-photo{ position:relative; height:min(118vw, 560px); margin:0 -20px; z-index:-1; }
+  .hero-text{ position:relative; margin-top:-110px; }
+  .hero-photo img{ width:100%; height:100%; object-fit:cover; object-position:center 22%; display:block; }
+  .hero-photo::after{ content:""; position:absolute; inset:0; background:linear-gradient(180deg, rgba(20,17,15,0.6) 0%, rgba(20,17,15,0) 22%, rgba(20,17,15,0) 55%, rgba(20,17,15,0.85) 80%, var(--night) 100%); }
+  .hero h1{ font-family:var(--serif); font-weight:600; font-size:clamp(32px, 4.6vw, 62px); line-height:1.07; letter-spacing:-0.02em; }
   .hero h1 em{ font-style:italic; color:var(--orange-2); }
-  .hero-bottom{ display:grid; gap:10px; }
-  .who{ text-align:center; margin-bottom:6px; }
-  .who p{ font-size:15px; color:rgba(255,255,255,0.85); max-width:34ch; margin:0 auto 12px; }
-  .who strong{ display:block; font-family:var(--serif); font-size:19px; font-weight:600; }
-  .who span{ font-size:12.5px; color:rgba(255,255,255,0.65); }
-  .btn{ display:flex; align-items:center; justify-content:center; gap:8px; padding:16px 20px; border-radius:999px; font-weight:700; font-size:15px; border:0; transition:transform .15s, background .15s; }
-  .btn:active{ transform:scale(0.98); }
-  .btn-main{ background:var(--orange); color:#fff; box-shadow:0 10px 24px -10px rgba(255,106,43,0.8); }
-  .btn-main:hover{ background:#FF5A14; }
-  .btn-glass{ background:rgba(255,255,255,0.12); color:#fff; border:1px solid rgba(255,255,255,0.25); backdrop-filter:blur(8px); -webkit-backdrop-filter:blur(8px); }
-  .btn-glass b{ color:var(--orange-2); }
+  .hero .lead{ margin-top:16px; font-size:clamp(16px, 1.5vw, 19px); color:rgba(255,255,255,0.8); max-width:44ch; }
+  .hero .who{ margin-top:22px; display:flex; align-items:center; gap:12px; }
+  .hero .who img{ width:46px; height:46px; border-radius:50%; object-fit:cover; border:2px solid var(--orange); }
+  .hero .who strong{ display:block; font-family:var(--serif); font-size:17px; font-weight:600; }
+  .hero .who span{ font-size:13px; color:rgba(255,255,255,0.6); }
+  .hero .ctas{ margin-top:26px; display:grid; gap:10px; }
+  @media(min-width:600px){ .hero .ctas{ display:flex; flex-wrap:wrap; } }
+  @media(min-width:900px){
+    .hero-grid{ display:grid; grid-template-columns:1.1fr 0.9fr; align-items:center; gap:60px; min-height:820px; padding-top:110px; padding-bottom:90px; }
+    .hero-photo{ position:relative; height:auto; margin:0; z-index:auto; order:2; border-radius:var(--r-xl); overflow:hidden; aspect-ratio:4/5; box-shadow:0 40px 80px -30px rgba(0,0,0,0.8); }
+    .hero-photo::after{ background:linear-gradient(180deg, transparent 70%, rgba(20,17,15,0.35) 100%); }
+    .hero-text{ margin-top:0; }
+    .hero::before{ content:""; position:absolute; right:-10%; top:-20%; width:70%; height:120%; background:radial-gradient(closest-side, rgba(255,106,43,0.22), transparent); z-index:-1; }
+  }
 
-  /* CHAT */
-  .chat-wrap{ background:var(--night); padding:0 16px 30px; }
-  .chat{ background:var(--cream); border-radius:var(--r-lg); overflow:hidden; scroll-margin-top:16px; }
-  .chat-head{ display:flex; align-items:center; gap:10px; padding:14px 16px; border-bottom:1px solid var(--cream-2); }
-  .chat-head img{ width:38px; height:38px; border-radius:50%; object-fit:cover; }
+  /* CONVERSA + PRODUTOS */
+  .shop{ background:var(--cream); }
+  .shop-grid{ display:grid; gap:44px; }
+  @media(min-width:960px){ .shop-grid{ grid-template-columns:0.9fr 1.1fr; gap:56px; align-items:start; } .chat-col{ position:sticky; top:24px; } }
+  .chat{ margin-top:22px; background:#fff; border-radius:var(--r-lg); overflow:hidden; box-shadow:0 20px 50px -30px rgba(20,17,15,0.45); scroll-margin-top:20px; }
+  .chat-head{ display:flex; align-items:center; gap:10px; padding:14px 16px; background:var(--night); color:#fff; }
+  .chat-head img{ width:40px; height:40px; border-radius:50%; object-fit:cover; }
   .chat-head strong{ display:block; font-size:14.5px; }
-  .chat-head small{ font-size:12px; color:var(--green); font-weight:600; }
-  .chat-body{ padding:16px; display:flex; flex-direction:column; gap:10px; min-height:250px; background:radial-gradient(circle at 1px 1px, rgba(26,23,20,0.06) 1px, transparent 0) 0 0/14px 14px; }
+  .chat-head small{ font-size:12px; color:#4ADE95; font-weight:600; }
+  .chat-body{ padding:16px; display:flex; flex-direction:column; gap:10px; min-height:340px; background:var(--cream) radial-gradient(circle at 1px 1px, rgba(26,23,20,0.07) 1px, transparent 0) 0 0/14px 14px; }
   .msg{ max-width:88%; padding:11px 14px; border-radius:16px; font-size:14.5px; line-height:1.45; animation:pop .25s ease both; }
   .msg.bot{ background:#fff; border-top-left-radius:4px; box-shadow:0 1px 2px rgba(0,0,0,0.06); }
   .msg.me{ align-self:flex-end; background:var(--ink); color:#fff; border-top-right-radius:4px; }
@@ -87,218 +71,237 @@
   @keyframes pop{ from{ opacity:0; transform:translateY(6px); } to{ opacity:1; transform:none; } }
   @keyframes blink{ 0%,100%{ opacity:.25; } 50%{ opacity:1; } }
 
-  /* FAIXA */
-  .ticker{ background:var(--orange); color:var(--night); transform:rotate(-2deg); margin:26px -10px 8px; overflow:hidden; white-space:nowrap; padding:11px 0; }
-  .ticker-track{ display:inline-flex; gap:24px; animation:scroll 28s linear infinite; font-family:var(--serif); font-style:italic; font-weight:600; font-size:19px; }
-  .ticker-track span::after{ content:"✦"; font-style:normal; font-size:12px; margin-left:24px; vertical-align:middle; }
-  @keyframes scroll{ to{ transform:translateX(-50%); } }
-
-  /* SEÇÕES */
-  .section{ padding:34px 20px; }
-  .section + .section{ padding-top:10px; }
-  .title{ font-family:var(--serif); font-weight:700; font-size:30px; line-height:1.1; letter-spacing:-0.01em; }
-  .title em{ font-style:italic; color:var(--orange); font-weight:600; }
-  .sub{ margin-top:6px; color:var(--ink-2); font-size:15px; }
-
-  /* PRODUTOS */
-  .feature{ position:relative; display:block; margin-top:20px; border-radius:var(--r-lg); overflow:hidden; color:#fff; isolation:isolate; }
-  .feature img{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:center 35%; z-index:-2; }
+  .feature{ position:relative; display:block; margin-top:22px; border-radius:var(--r-lg); overflow:hidden; color:#fff; isolation:isolate; }
+  .feature img{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:center 35%; z-index:-2; transition:transform .4s; }
+  .feature:hover img{ transform:scale(1.03); }
   .feature::before{ content:""; position:absolute; inset:0; z-index:-1; background:linear-gradient(90deg, rgba(20,17,15,0.94) 0%, rgba(20,17,15,0.7) 58%, rgba(20,17,15,0.15) 100%); }
-  .feature-in{ padding:22px 20px; display:flex; flex-direction:column; gap:8px; min-height:220px; justify-content:flex-end; max-width:80%; }
-  .pill{ align-self:flex-start; font-size:11px; font-weight:800; letter-spacing:0.05em; text-transform:uppercase; background:var(--orange); color:#fff; padding:5px 10px; border-radius:999px; }
-  .feature h3{ font-family:var(--serif); font-weight:700; font-size:25px; line-height:1.1; }
-  .feature .go{ font-weight:700; font-size:14px; color:var(--orange-2); }
-  .feature:hover .go{ text-decoration:underline; }
-
-  .label{ margin:24px 2px 0; font-size:12px; font-weight:800; color:var(--ink-3); text-transform:uppercase; letter-spacing:0.08em; }
+  .feature-in{ padding:26px 24px; display:flex; flex-direction:column; gap:10px; min-height:240px; justify-content:flex-end; max-width:78%; }
+  .feature h3{ font-family:var(--serif); font-weight:700; font-size:clamp(24px, 2.6vw, 32px); line-height:1.1; }
+  .feature .go{ font-weight:700; font-size:14.5px; color:var(--orange-2); }
+  .label{ margin:26px 2px 0; font-size:12px; font-weight:800; color:var(--ink-3); text-transform:uppercase; letter-spacing:0.08em; }
   .list{ list-style:none; padding:0; margin:12px 0 0; display:grid; gap:10px; }
-  .item{ position:relative; display:grid; grid-template-columns:68px 1fr 34px; gap:14px; align-items:center; background:#fff; border-radius:var(--r-md); padding:9px 12px 9px 9px; box-shadow:0 1px 2px rgba(0,0,0,0.05); border:1.5px solid transparent; transition:border-color .15s, transform .15s; }
-  .item img{ width:68px; height:68px; border-radius:10px; object-fit:cover; display:block; }
+  @media(min-width:600px) and (max-width:959px){ .list.two{ grid-template-columns:1fr 1fr; } }
+  .item{ display:grid; grid-template-columns:72px 1fr 34px; gap:14px; align-items:center; height:100%; background:#fff; border-radius:var(--r-md); padding:9px 12px 9px 9px; box-shadow:0 1px 2px rgba(0,0,0,0.05); border:1.5px solid transparent; transition:border-color .15s, transform .15s; }
+  .item img{ width:72px; height:72px; border-radius:10px; object-fit:cover; display:block; }
   .item h3{ font-size:15.5px; font-weight:700; line-height:1.3; letter-spacing:-0.01em; }
   .item .tag{ display:inline-block; margin-bottom:4px; font-size:10.5px; font-weight:800; letter-spacing:0.05em; text-transform:uppercase; color:var(--orange); }
   .item .arr{ width:34px; height:34px; border-radius:50%; display:grid; place-items:center; background:var(--ink); color:#fff; font-size:15px; transition:background .15s; }
-  a.item:hover{ border-color:var(--orange); transform:translateY(-1px); }
+  a.item:hover{ border-color:var(--orange); transform:translateY(-2px); }
   a.item:hover .arr{ background:var(--orange); }
   .item.top{ border-color:var(--orange); }
   .item.soon{ background:transparent; border:1.5px dashed #D4CABB; box-shadow:none; }
-  .item.soon .ph{ width:68px; height:68px; border-radius:10px; background:var(--cream-2); display:grid; place-items:center; font-size:10.5px; font-weight:800; color:var(--ink-3); text-transform:uppercase; letter-spacing:0.05em; text-align:center; line-height:1.3; }
+  .item.soon .ph{ width:72px; height:72px; border-radius:10px; background:var(--cream-2); display:grid; place-items:center; font-size:10.5px; font-weight:800; color:var(--ink-3); text-transform:uppercase; letter-spacing:0.05em; text-align:center; line-height:1.3; }
   .item.soon h3{ color:var(--ink-2); }
   .item.soon .arr{ background:transparent; color:var(--ink-3); border:1.5px dashed #D4CABB; font-size:11px; }
 
   /* HISTÓRIA */
-  .photo{ margin:18px 0 0; border-radius:var(--r-lg); overflow:hidden; position:relative; }
-  .photo img{ display:block; width:100%; height:auto; aspect-ratio:4/3; object-fit:cover; }
-  .photo figcaption{ position:absolute; left:12px; bottom:12px; background:rgba(20,17,15,0.78); color:#fff; font-size:12px; font-weight:700; padding:6px 10px; border-radius:999px; backdrop-filter:blur(6px); }
-  .text{ margin-top:16px; }
-  .text p{ font-size:15.5px; color:var(--ink-2); }
-  .text p + p{ margin-top:12px; }
+  .story-grid{ display:grid; gap:32px; }
+  @media(min-width:900px){ .story-grid{ grid-template-columns:1fr 1fr; gap:64px; align-items:center; } }
+  .story-photo{ position:relative; margin:0; border-radius:var(--r-xl); overflow:hidden; }
+  .story-photo img{ display:block; width:100%; height:auto; aspect-ratio:4/5; object-fit:cover; }
+  .story-photo figcaption{ position:absolute; left:14px; bottom:14px; background:rgba(20,17,15,0.78); color:#fff; font-size:12.5px; font-weight:700; padding:7px 12px; border-radius:999px; backdrop-filter:blur(6px); }
+  .text p{ font-size:clamp(15.5px, 1.3vw, 17.5px); color:var(--ink-2); }
+  .text p + p{ margin-top:14px; }
   .text b{ color:var(--ink); }
-  .nums{ display:grid; grid-template-columns:repeat(2,1fr); gap:8px; margin-top:18px; }
-  .nums div{ background:#fff; border-radius:var(--r-md); padding:14px; }
-  .nums strong{ display:block; font-family:var(--serif); font-size:28px; font-weight:700; line-height:1.05; color:var(--ink); }
-  .nums strong span{ color:var(--orange); }
-  .nums small{ font-size:12.5px; color:var(--ink-2); line-height:1.35; display:block; margin-top:2px; }
+  .story-grid .text{ margin-top:20px; }
+  .story-grid .nums{ margin-top:26px; }
 
   /* DÁ SIM */
-  .life{ display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:18px; }
-  .life img{ width:100%; height:240px; object-fit:cover; border-radius:var(--r-md); display:block; }
-  .life img:first-child{ object-position:center 30%; }
+  .life-grid{ display:grid; gap:28px; }
+  @media(min-width:900px){ .life-grid{ grid-template-columns:0.9fr 1.1fr; gap:64px; align-items:center; } }
+  .life-photos{ display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+  .life-photos img{ width:100%; height:clamp(240px, 32vw, 440px); object-fit:cover; border-radius:var(--r-lg); display:block; }
+  .life-photos img:last-child{ margin-top:40px; }
+  .life-grid .text{ margin-top:18px; }
 
-  /* COMUNIDADE */
-  .pp{ background:var(--night); color:#fff; border-radius:var(--r-lg); padding:26px 22px; margin-top:4px; position:relative; overflow:hidden; }
-  .pp::after{ content:"PP"; position:absolute; right:-14px; bottom:-46px; font-family:var(--serif); font-weight:800; font-style:italic; font-size:170px; line-height:1; color:rgba(255,106,43,0.14); pointer-events:none; }
-  .pp .pill{ display:inline-block; }
-  .pp h2{ margin-top:12px; font-family:var(--serif); font-weight:700; font-size:28px; line-height:1.1; }
-  .pp h2 em{ font-style:italic; color:var(--orange-2); }
-  .pp p{ margin-top:10px; font-size:15px; color:rgba(255,255,255,0.75); position:relative; z-index:1; }
-  .pp ul{ margin:14px 0 0; padding:0; list-style:none; display:grid; gap:6px; position:relative; z-index:1; }
-  .pp li{ font-size:14.5px; color:rgba(255,255,255,0.9); padding-left:22px; position:relative; }
-  .pp li::before{ content:""; position:absolute; left:2px; top:8px; width:9px; height:9px; border-radius:50%; background:var(--orange); }
-  .pp .btn{ margin-top:20px; position:relative; z-index:1; }
-  .pp small{ display:block; margin-top:10px; text-align:center; font-size:12px; color:rgba(255,255,255,0.5); position:relative; z-index:1; }
+  /* COMUNIDADE PP */
+  .pp{ position:relative; overflow:hidden; }
+  .pp::after{ content:"PP"; position:absolute; right:-30px; bottom:-90px; font-family:var(--serif); font-weight:800; font-style:italic; font-size:clamp(220px, 30vw, 420px); line-height:1; color:rgba(255,106,43,0.1); pointer-events:none; }
+  .pp-grid{ display:grid; gap:34px; position:relative; z-index:1; }
+  @media(min-width:900px){ .pp-grid{ grid-template-columns:1fr 1fr; gap:64px; align-items:center; } }
+  .pp ul{ margin:20px 0 0; padding:0; list-style:none; display:grid; gap:8px; }
+  .pp li{ font-size:15.5px; color:rgba(255,255,255,0.9); padding-left:24px; position:relative; }
+  .pp li::before{ content:""; position:absolute; left:2px; top:9px; width:10px; height:10px; border-radius:50%; background:var(--orange); }
+  .pp .card{ background:rgba(255,255,255,0.04); border:1px solid var(--night-3); border-radius:var(--r-lg); padding:24px; }
 
   /* AJUDA */
-  .help{ margin-top:18px; background:#fff; border-radius:var(--r-lg); overflow:hidden; box-shadow:0 1px 2px rgba(0,0,0,0.05); }
+  .help-grid{ display:grid; gap:24px; }
+  @media(min-width:900px){ .help-grid{ grid-template-columns:1fr 1fr; gap:64px; align-items:center; } }
+  .help{ background:#fff; border-radius:var(--r-lg); overflow:hidden; box-shadow:0 20px 50px -30px rgba(20,17,15,0.45); }
   .help-head{ background:var(--ink); color:#fff; padding:12px 16px; display:flex; align-items:center; gap:10px; }
-  .help-head img{ width:34px; height:34px; border-radius:50%; object-fit:cover; }
+  .help-head img{ width:36px; height:36px; border-radius:50%; object-fit:cover; }
   .help-head strong{ display:block; font-size:14px; }
   .help-head small{ font-size:12px; color:rgba(255,255,255,0.65); }
-  .help-body{ padding:16px; display:flex; flex-direction:column; gap:8px; background:radial-gradient(circle at 1px 1px, rgba(26,23,20,0.06) 1px, transparent 0) 0 0/14px 14px; }
+  .help-body{ padding:16px; display:flex; flex-direction:column; gap:8px; background:var(--cream) radial-gradient(circle at 1px 1px, rgba(26,23,20,0.07) 1px, transparent 0) 0 0/14px 14px; }
   .help-body .msg{ animation:none; }
   .help-body .msg.me{ background:#DCF5E7; color:var(--ink); }
   .help-cta{ display:flex; justify-content:space-between; align-items:center; padding:12px 12px 12px 16px; border-top:1px solid var(--cream-2); font-weight:700; font-size:14.5px; }
   .help-cta span:last-child{ width:38px; height:38px; border-radius:50%; background:var(--green); color:#fff; display:grid; place-items:center; }
-
-  footer{ background:var(--night); color:#fff; text-align:center; padding:34px 20px 38px; margin-top:34px; }
-  footer strong{ font-family:var(--serif); font-size:22px; font-weight:600; }
-  footer p{ margin-top:4px; font-size:13.5px; color:rgba(255,255,255,0.6); }
-  footer a.ig{ display:inline-block; margin-top:12px; color:var(--orange-2); font-weight:700; font-size:14px; }
-  footer small{ display:block; margin-top:16px; font-size:12px; color:rgba(255,255,255,0.35); }
-
-  a:focus-visible, button:focus-visible{ outline:2px solid var(--orange); outline-offset:3px; }
-  @media (prefers-reduced-motion: reduce){ *{ animation:none !important; transition:none !important; } html{ scroll-behavior:auto; } }
 </style>
 </head>
 <body>
-<div class="app">
 
-  <!-- 1. HERO -->
-  <header class="hero">
-    <img src="/img/hero.jpg" alt="Eng. Guilherme Gouvêa" width="1023" height="1364">
-    <h1>A faculdade te formou para ser funcionário. Eu te mostro como construir o seu <em>próprio caminho.</em></h1>
-    <div class="hero-bottom">
+<header class="hero">
+  <nav class="nav"><div class="wrap">
+    <a class="name" href="/">Guilherme Gouvêa</a>
+    <div class="links"><a href="#produtos">Materiais</a><a href="/mep">MEP</a><a href="#historia">Minha história</a><a href="#comunidade">Comunidade PP</a></div>
+  </div></nav>
+  <div class="wrap hero-grid">
+    <div class="hero-photo"><img src="/img/hero.jpg" alt="Eng. Guilherme Gouvêa" width="1023" height="1364"></div>
+    <div class="hero-text">
+      <h1>A faculdade te formou para ser funcionário. Eu te mostro como construir o seu <em>próprio caminho.</em></h1>
+      <p class="lead">Engenharia e arquitetura dão futuro, sim. Só ninguém te entregou o mapa.</p>
       <div class="who">
-        <p>Engenharia e arquitetura dão futuro, sim. Só ninguém te entregou o mapa.</p>
-        <strong>Eng. Guilherme Gouvêa</strong>
-        <span>Engenheiro civil · Fundador da A12 Engenharia</span>
-      </div>
-      <a class="btn btn-main" href="#conversa">Descobrir por onde começar →</a>
-      <a class="btn btn-glass" href="#produtos">Já sei o que quero: <b>ver materiais</b></a>
-    </div>
-  </header>
-
-  <!-- 2. CONVERSA -->
-  <div class="chat-wrap">
-    <section class="chat" id="conversa" aria-label="Descubra por onde começar">
-      <div class="chat-head">
         <img src="/img/avatar.jpg" alt="">
-        <div><strong>Guilherme Gouvêa</strong><small>● responde aqui em segundos</small></div>
+        <div><strong>Eng. Guilherme Gouvêa</strong><span>Engenheiro civil · Fundador da A12 Engenharia</span></div>
       </div>
-      <div class="chat-body" id="chat" aria-live="polite"></div>
-    </section>
-
-    <div class="ticker" aria-hidden="true">
-      <div class="ticker-track">
-        <span>Projeto próprio</span><span>Gestão</span><span>Captação de clientes</span><span>Processos</span><span>Documentação</span><span>Precificação</span>
-        <span>Projeto próprio</span><span>Gestão</span><span>Captação de clientes</span><span>Processos</span><span>Documentação</span><span>Precificação</span>
+      <div class="ctas">
+        <a class="btn btn-main" href="#conversa">Descobrir por onde começar →</a>
+        <a class="btn btn-glass" href="#produtos">Já sei o que quero: <b>ver materiais</b></a>
       </div>
     </div>
   </div>
+</header>
 
-  <!-- 3. PRODUTOS -->
-  <section class="section" id="produtos">
-    <h2 class="title">Ou escolha <em>direto</em></h2>
-    <p class="sub">Ferramentas que eu uso no meu escritório. Toque e vá direto para a compra.</p>
+<div class="dark" style="padding:26px 0 30px">
+  <div class="ticker" aria-hidden="true">
+    <div class="ticker-track">
+      <span>Projeto próprio</span><span>Gestão</span><span>Captação de clientes</span><span>Processos</span><span>Documentação</span><span>Precificação</span><span>Postura</span>
+      <span>Projeto próprio</span><span>Gestão</span><span>Captação de clientes</span><span>Processos</span><span>Documentação</span><span>Precificação</span><span>Postura</span>
+    </div>
+  </div>
+</div>
 
-    <a class="feature" href="/mep">
-      <img src="/img/obra-2.jpg" alt="" loading="lazy">
-      <div class="feature-in">
-        <span class="pill">Destaque · Lista de espera</span>
-        <h3>MEP — Método Escritório Próspero</h3>
-        <span class="go">Quero entrar primeiro →</span>
+<section class="block shop" id="produtos">
+  <div class="wrap shop-grid">
+    <div class="chat-col">
+      <span class="eyebrow">Por onde começar</span>
+      <h2 class="title">Me conta o seu <em>momento.</em></h2>
+      <p class="sub">Escolha a frase que mais parece com você e eu te mostro o próximo passo.</p>
+      <div class="chat" id="conversa" aria-label="Descubra por onde começar">
+        <div class="chat-head">
+          <img src="/img/avatar.jpg" alt="">
+          <div><strong>Guilherme Gouvêa</strong><small>● responde aqui em segundos</small></div>
+        </div>
+        <div class="chat-body" id="chat" aria-live="polite"></div>
       </div>
-    </a>
+    </div>
 
-    <ul class="list" style="margin-top:12px">
-      <li><a class="item top" href="https://pay.hotmart.com/H97731889L" target="_blank" rel="noopener">
-        <img src="/img/planilha-gestao.jpg" alt="" loading="lazy"><div><span class="tag">Mais vendido</span><h3>Planilha de Gestão para Escritórios de Engenharia e Arquitetura</h3></div><span class="arr">→</span></a></li>
-      <li><a class="item" href="https://pay.hotmart.com/W106656998D" target="_blank" rel="noopener">
-        <img src="/img/memorial-reforma.jpg" alt="" loading="lazy"><h3>Memorial Descritivo para Reforma</h3><span class="arr">→</span></a></li>
-      <li><a class="item" href="https://pay.hotmart.com/W70855743J" target="_blank" rel="noopener">
-        <img src="/img/curso-avcb.jpg" alt="" loading="lazy"><h3>Curso AVCB — Projeto Técnico Simplificado</h3><span class="arr">→</span></a></li>
-      <li><a class="item" href="https://pay.hotmart.com/M19496281W" target="_blank" rel="noopener">
-        <img src="/img/guia-avcb.jpg" alt="" loading="lazy"><h3>Guia para Emissão de AVCB e CLCB</h3><span class="arr">→</span></a></li>
-    </ul>
+    <div>
+      <span class="eyebrow">Materiais</span>
+      <h2 class="title">Ou escolha <em>direto.</em></h2>
+      <p class="sub">Ferramentas que eu uso no meu escritório. Toque e vá direto para a compra.</p>
 
-    <p class="label">Em breve</p>
-    <ul class="list">
-      <li><div class="item soon"><span class="ph">Em<br>breve</span><h3>Kit de Documentos para Profissionais da Engenharia</h3><span class="arr">…</span></div></li>
-      <li><div class="item soon"><span class="ph">Em<br>breve</span><h3>Viver de Usucapião — Para Engenheiros</h3><span class="arr">…</span></div></li>
-      <li><div class="item soon"><span class="ph">Em<br>breve</span><h3>Revit para Engenheiros</h3><span class="arr">…</span></div></li>
-    </ul>
-  </section>
+      <a class="feature" href="/mep">
+        <img src="/img/obra-2.jpg" alt="" loading="lazy">
+        <div class="feature-in">
+          <span class="pill">Destaque · Lista de espera</span>
+          <h3>MEP — Método Escritório Próspero</h3>
+          <span class="go">Quero entrar primeiro →</span>
+        </div>
+      </a>
 
-  <!-- 4. HISTÓRIA / AUTORIDADE -->
-  <section class="section">
-    <h2 class="title">Eu aprendi <em>jogando o jogo.</em></h2>
-    <figure class="photo">
+      <ul class="list" style="margin-top:12px">
+        <li><a class="item top" href="https://pay.hotmart.com/H97731889L" target="_blank" rel="noopener">
+          <img src="/img/planilha-gestao.jpg" alt="" loading="lazy"><div><span class="tag">Mais vendido</span><h3>Planilha de Gestão para Escritórios de Engenharia e Arquitetura</h3></div><span class="arr">→</span></a></li>
+      </ul>
+      <ul class="list two">
+        <li><a class="item" href="https://pay.hotmart.com/W106656998D" target="_blank" rel="noopener">
+          <img src="/img/memorial-reforma.jpg" alt="" loading="lazy"><h3>Memorial Descritivo para Reforma</h3><span class="arr">→</span></a></li>
+        <li><a class="item" href="https://pay.hotmart.com/W70855743J" target="_blank" rel="noopener">
+          <img src="/img/curso-avcb.jpg" alt="" loading="lazy"><h3>Curso AVCB — Projeto Técnico Simplificado</h3><span class="arr">→</span></a></li>
+        <li><a class="item" href="https://pay.hotmart.com/M19496281W" target="_blank" rel="noopener">
+          <img src="/img/guia-avcb.jpg" alt="" loading="lazy"><h3>Guia para Emissão de AVCB e CLCB</h3><span class="arr">→</span></a></li>
+      </ul>
+
+      <p class="label">Em breve</p>
+      <ul class="list two">
+        <li><div class="item soon"><span class="ph">Em<br>breve</span><h3>Kit de Documentos para Profissionais da Engenharia</h3><span class="arr">…</span></div></li>
+        <li><div class="item soon"><span class="ph">Em<br>breve</span><h3>Viver de Usucapião — Para Engenheiros</h3><span class="arr">…</span></div></li>
+        <li><div class="item soon"><span class="ph">Em<br>breve</span><h3>Revit para Engenheiros</h3><span class="arr">…</span></div></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="historia" style="background:#fff">
+  <div class="wrap story-grid">
+    <figure class="story-photo">
       <img src="/img/obra.jpg" alt="Guilherme em obra, de capacete, conferindo o projeto" loading="lazy">
       <figcaption>Na obra, conferindo o projeto</figcaption>
     </figure>
-    <div class="text">
-      <p>Empreendo desde 2020. No começo, achei que precisava fazer de tudo: reforma, obra, interiores, AVCB, usucapião. <b>Nada disso veio pronto da faculdade.</b> Aprendi fazendo, errando e ajustando.</p>
-      <p>A faculdade me deu a base técnica. Mas ninguém me ensinou a <b>precificar, captar cliente, organizar processos e montar um escritório.</b> Aqui eu te entrego esse atalho.</p>
+    <div>
+      <span class="eyebrow">Minha história</span>
+      <h2 class="title">Eu aprendi <em>jogando o jogo.</em></h2>
+      <div class="text">
+        <p>Empreendo desde 2020. No começo, achei que precisava fazer de tudo: reforma, obra, interiores, AVCB, usucapião. <b>Nada disso veio pronto da faculdade.</b> Aprendi fazendo, errando e ajustando.</p>
+        <p>A faculdade me deu a base técnica. Mas ninguém me ensinou a <b>precificar, captar cliente, organizar processos e montar um escritório.</b> É esse caminho que eu te entrego aqui.</p>
+      </div>
+      <div class="nums">
+        <div><strong><span>+</span>200</strong><small>AVCBs emitidos</small></div>
+        <div><strong><span>+</span>20</strong><small>projetos de instalações</small></div>
+        <div><strong>9</strong><small>estados atendidos</small></div>
+        <div><strong><span>+</span>20</strong><small>cidades</small></div>
+      </div>
     </div>
-    <div class="nums">
-      <div><strong><span>+</span>200</strong><small>AVCBs emitidos</small></div>
-      <div><strong><span>+</span>20</strong><small>projetos de instalações</small></div>
-      <div><strong>9</strong><small>estados atendidos</small></div>
-      <div><strong><span>+</span>20</strong><small>cidades</small></div>
-    </div>
-  </section>
+  </div>
+</section>
 
-  <!-- 5. DÁ SIM -->
-  <section class="section">
-    <h2 class="title">E dá para viver bem disso? <em>Dá sim.</em></h2>
-    <div class="life">
+<section class="block">
+  <div class="wrap life-grid">
+    <div>
+      <span class="eyebrow">Bastidores</span>
+      <h2 class="title">E dá para viver bem disso? <em>Dá sim.</em></h2>
+      <div class="text">
+        <p>Eu construo a A12 Engenharia em público: obra, escritório, estudo, treino e rotina.</p>
+        <p><b>Para você ver, todo dia, que é possível ter um projeto próprio e uma vida boa com a sua profissão.</b></p>
+      </div>
+      <a class="btn btn-dark" style="margin-top:24px" href="https://www.instagram.com/eng.guilhermegouve/" target="_blank" rel="noopener">Acompanhar no Instagram →</a>
+    </div>
+    <div class="life-photos">
       <img src="/img/rotina.jpg" alt="Guilherme correndo uma prova de rua" loading="lazy">
       <img src="/img/estudando.jpg" alt="Guilherme estudando em sala de aula" loading="lazy">
     </div>
-    <div class="text">
-      <p>Eu construo a A12 Engenharia em público: obra, escritório, treino e rotina. <b>Para você ver, todo dia, que é possível ter um projeto próprio e uma vida boa com a sua profissão.</b></p>
-    </div>
-  </section>
+  </div>
+</section>
 
-  <!-- 6. COMUNIDADE PP -->
-  <section class="section">
-    <div class="pp">
+<section class="block dark pp" id="comunidade">
+  <div class="wrap pp-grid">
+    <div>
       <span class="pill">Gratuito · Lista de espera</span>
-      <h2>Comunidade PP<br><em>Projeto Próprio</em></h2>
-      <p>Estou criando a maior comunidade de engenheiros e arquitetos empreendedores do Brasil. Um lugar para quem decidiu construir o próprio caminho e não quer fazer isso sozinho.</p>
+      <h2 class="title" style="margin-top:16px">Comunidade PP<br><em>Projeto Próprio</em></h2>
+      <p class="sub">Estou criando a maior comunidade de engenheiros e arquitetos empreendedores do Brasil. Um lugar para quem decidiu construir o próprio caminho e não quer fazer isso sozinho.</p>
       <ul>
         <li>Gestão, processos e documentação</li>
         <li>Captação de clientes e precificação</li>
         <li>Postura, profissionalismo e novas frentes de trabalho</li>
       </ul>
-      <!-- TODO: trocar pelo link do formulário/grupo da lista de espera da Comunidade PP -->
-      <a class="btn btn-main" href="https://ig.me/m/eng.guilhermegouvea" target="_blank" rel="noopener">Quero entrar na lista de espera →</a>
-      <small>Me chama no direct com a palavra "PP".</small>
     </div>
-  </section>
+    <div class="card form-wrap">
+      <form class="form" data-lista="comunidade_pp">
+        <label>Seu nome<input name="nome" required minlength="2" maxlength="120" autocomplete="name" placeholder="Como você se chama?"></label>
+        <label>Seu melhor e-mail<input name="email" type="email" required maxlength="200" autocomplete="email" placeholder="voce@email.com"></label>
+        <div class="row2">
+          <label>WhatsApp<input name="whatsapp" type="tel" maxlength="30" autocomplete="tel" placeholder="(11) 90000-0000"></label>
+          <label>Você é<select name="profissao" required><option value="">Selecione</option><option value="engenheiro">Engenheiro(a)</option><option value="arquiteto">Arquiteto(a)</option><option value="estudante">Estudante</option><option value="outro">Outro</option></select></label>
+        </div>
+        <div class="hp" aria-hidden="true"><input name="site" tabindex="-1" autocomplete="off"></div>
+        <p class="err">Não consegui enviar agora. Confira os dados e tente de novo.</p>
+        <button class="btn btn-main" type="submit">Quero entrar na Comunidade PP →</button>
+        <p class="note">Gratuito. Você recebe o convite assim que as portas abrirem.</p>
+      </form>
+      <div class="form-ok"><strong>Você está na lista! 🎉</strong><p>Assim que a Comunidade PP abrir, você recebe o convite em primeira mão.</p></div>
+    </div>
+  </div>
+</section>
 
-  <!-- 7. AJUDA -->
-  <section class="section">
-    <h2 class="title">Precisa de <em>ajuda?</em></h2>
+<section class="block">
+  <div class="wrap help-grid">
+    <div>
+      <span class="eyebrow">Suporte</span>
+      <h2 class="title">Precisa de <em>ajuda?</em></h2>
+      <p class="sub">Comprou e não achou o acesso, ou ficou com alguma dúvida antes de comprar? Me chama.</p>
+    </div>
     <div class="help">
       <div class="help-head">
         <img src="/img/avatar.jpg" alt="">
@@ -309,18 +312,24 @@
         <div class="msg bot">Me manda o e-mail que você usou na compra que a gente resolve rapidinho.</div>
       </div>
       <!-- TODO: trocar pelo WhatsApp (https://wa.me/55DDDNUMERO) quando houver número -->
-      <a class="help-cta" href="https://ig.me/m/eng.guilhermegouvea" target="_blank" rel="noopener"><span>Falar comigo agora</span><span>→</span></a>
+      <a class="help-cta" href="https://ig.me/m/eng.guilhermegouve" target="_blank" rel="noopener"><span>Falar comigo agora</span><span>→</span></a>
     </div>
-  </section>
+  </div>
+</section>
 
-  <footer>
-    <strong>Guilherme Gouvêa</strong>
-    <p>Construindo o próprio caminho na engenharia.</p>
-    <a class="ig" href="https://www.instagram.com/eng.guilhermegouvea/" target="_blank" rel="noopener">@eng.guilhermegouvea</a>
-    <small>© A12 Engenharia · <a href="/recomenda">O que eu uso</a></small>
-  </footer>
-</div>
+<footer class="footer">
+  <div class="wrap">
+    <div><strong>Guilherme Gouvêa</strong><p>Construindo o próprio caminho na engenharia.</p></div>
+    <nav>
+      <a class="ig" href="https://www.instagram.com/eng.guilhermegouve/" target="_blank" rel="noopener">@eng.guilhermegouve</a>
+      <a href="/mep">MEP</a>
+      <a href="/recomenda">O que eu uso</a>
+    </nav>
+    <small>© A12 Engenharia · guilhermegouvea.com.br</small>
+  </div>
+</footer>
 
+<script src="/assets/form.js" defer></script>
 <script>
 (function(){
   var P = {
