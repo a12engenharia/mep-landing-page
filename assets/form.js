@@ -3,7 +3,6 @@
 (function(){
   // TODO: colar aqui a URL do app da Web do Apps Script (termina em /exec)
   var SCRIPT_URL = '';
-  var DIRECT = 'https://ig.me/m/eng.guilhermegouve';
 
   function origem(){
     var p = new URLSearchParams(location.search);
@@ -29,16 +28,7 @@
         origem: origem()
       };
       btn.disabled = true; err.style.display = 'none';
-      if (!SCRIPT_URL){
-        // Enquanto a planilha não estiver ligada, a inscrição é feita pelo direct do Instagram.
-        var msg = body.lista === 'mep' ? 'MEP' : 'PP';
-        err.innerHTML = 'Inscrições por aqui abrem em breve. Por enquanto, <a href="' + DIRECT + '" target="_blank" rel="noopener" style="text-decoration:underline">me chama no direct</a> com a palavra "' + msg + '" que eu te coloco na lista.';
-        err.style.color = 'inherit';
-        err.style.display = 'block';
-        btn.disabled = false;
-        window.open(DIRECT, '_blank', 'noopener');
-        return;
-      }
+      if (!SCRIPT_URL){ err.style.display = 'block'; btn.disabled = false; return; }
       // text/plain evita a checagem de CORS; o Apps Script lê o JSON do corpo.
       fetch(SCRIPT_URL, { method:'POST', mode:'no-cors', headers:{ 'Content-Type':'text/plain;charset=utf-8' }, body: JSON.stringify(body) })
         .then(function(){
