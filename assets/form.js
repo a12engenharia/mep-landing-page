@@ -29,7 +29,7 @@
         .then(function(r){
           if (!r.ok) throw new Error(r.status);
           wrap.classList.add('done');
-          if (window.fbq) try{ fbq('track','Lead'); }catch(_){}
+          if (window.fbq) try{ fbq('track','Lead',{ content_name: body.lista }); }catch(_){}
         })
         .catch(function(){ err.style.display = 'block'; btn.disabled = false; });
     });
