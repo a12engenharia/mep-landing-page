@@ -4,13 +4,13 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>MEP — Método Escritório Próspero | Guilherme Gouvêa</title>
-<meta name="description" content="O método para engenheiros e arquitetos construírem um escritório lucrativo e previsível, sem depender de indicação. Criado por Guilherme Gouvêa, fundador da A12 Engenharia.">
+<meta name="description" content="Para engenheiros e arquitetos que querem ter o próprio escritório. O método da A12 Engenharia para captar clientes, precificar, vender, organizar as finanças e criar processos.">
 <link rel="canonical" href="https://guilhermegouvea.com.br/mep">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://guilhermegouvea.com.br/mep">
-<meta property="og:title" content="MEP — Método Escritório Próspero">
-<meta property="og:description" content="O método para engenheiros e arquitetos construírem um escritório lucrativo e previsível, sem depender de indicação.">
-<meta property="og:image" content="https://guilhermegouvea.com.br/img/obra-2.jpg">
+<meta property="og:title" content="MEP — Você já sabe projetar. Agora construa o escritório.">
+<meta property="og:description" content="O método da A12 Engenharia para engenheiros e arquitetos estruturarem, venderem e gerirem o próprio escritório.">
+<meta property="og:image" content="https://guilhermegouvea.com.br/img/obra.jpg">
 <meta property="og:locale" content="pt_BR">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#14110F">
@@ -20,361 +20,434 @@
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500..800;1,9..144,500..800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/site.css">
 <style>
+  body{ background:var(--cream); }
+  .rule{ border:0; border-top:1px solid #DDD3C3; margin:0; }
+  .dark .rule{ border-color:var(--night-3); }
+  .kicker{ display:flex; gap:14px; align-items:baseline; font-size:12px; font-weight:800; letter-spacing:0.1em; text-transform:uppercase; color:var(--ink-3); margin-bottom:18px; }
+  .kicker b{ color:var(--orange); font-weight:800; }
+  .dark .kicker{ color:rgba(255,255,255,0.45); }
+  .h2{ font-family:var(--serif); font-weight:600; font-size:clamp(30px, 4vw, 52px); line-height:1.08; letter-spacing:-0.02em; max-width:20ch; }
+  .h2 em{ font-style:italic; color:var(--orange); }
+  .dark .h2 em{ color:var(--orange-2); }
+  .prose p{ font-size:clamp(16px, 1.35vw, 18.5px); color:var(--ink-2); max-width:62ch; }
+  .prose p + p{ margin-top:16px; }
+  .prose b{ color:var(--ink); font-weight:700; }
+  .dark .prose p{ color:rgba(255,255,255,0.72); }
+  .dark .prose b{ color:#fff; }
+  section.s{ padding:72px 0; }
+  @media(min-width:900px){ section.s{ padding:120px 0; } }
+  .two{ display:grid; gap:36px; }
+  @media(min-width:960px){ .two{ grid-template-columns:5fr 7fr; gap:80px; } }
+
+  /* NAV */
+  .top{ border-bottom:1px solid var(--night-3); }
+  .top .wrap{ display:flex; justify-content:space-between; align-items:center; height:68px; }
+  .top .name{ font-family:var(--serif); font-weight:600; font-size:18px; color:#fff; }
+  .top nav{ display:none; gap:28px; font-size:14px; font-weight:600; color:rgba(255,255,255,0.7); }
+  .top nav a:hover{ color:#fff; }
+  .top .cta{ font-size:14px; font-weight:700; color:#fff; border:1px solid rgba(255,255,255,0.3); padding:9px 16px; border-radius:999px; }
+  .top .cta:hover{ border-color:var(--orange); color:var(--orange-2); }
+  @media(min-width:960px){ .top nav{ display:flex; } }
+
   /* HERO */
-  .hero{ position:relative; background:var(--night); color:#fff; isolation:isolate; overflow:hidden; }
-  .hero::before{ content:""; position:absolute; left:-20%; top:-30%; width:80%; height:120%; background:radial-gradient(closest-side, rgba(255,106,43,0.2), transparent); z-index:-1; }
-  .hero-grid{ display:grid; gap:36px; padding-top:100px; padding-bottom:64px; }
-  @media(min-width:900px){ .hero-grid{ grid-template-columns:1.1fr 0.9fr; gap:64px; align-items:center; min-height:820px; padding-top:120px; padding-bottom:96px; } }
-  .hero h1{ font-family:var(--serif); font-weight:600; font-size:clamp(36px, 5.2vw, 68px); line-height:1.04; letter-spacing:-0.02em; margin-top:18px; }
+  .hero{ background:var(--night); color:#fff; }
+  .hero-grid{ display:grid; gap:40px; padding:48px 0 56px; }
+  @media(min-width:960px){ .hero-grid{ grid-template-columns:7fr 5fr; gap:72px; align-items:end; padding:88px 0 96px; } }
+  .hero .tag{ font-size:12.5px; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; color:rgba(255,255,255,0.55); }
+  .hero .tag b{ color:var(--orange-2); font-weight:800; }
+  .hero h1{ margin-top:20px; font-family:var(--serif); font-weight:600; font-size:clamp(40px, 6.2vw, 84px); line-height:1.0; letter-spacing:-0.025em; }
   .hero h1 em{ font-style:italic; color:var(--orange-2); }
-  .hero .lead{ margin-top:18px; font-size:clamp(16px, 1.5vw, 19px); color:rgba(255,255,255,0.78); max-width:48ch; }
-  .hero .ctas{ margin-top:28px; display:grid; gap:10px; }
-  @media(min-width:600px){ .hero .ctas{ display:flex; flex-wrap:wrap; } }
-  .hero .mini{ margin-top:16px; font-size:13px; color:rgba(255,255,255,0.55); }
-  .hero-photo{ position:relative; border-radius:var(--r-xl); overflow:hidden; aspect-ratio:4/5; box-shadow:0 40px 80px -30px rgba(0,0,0,0.8); }
-  .hero-photo img{ width:100%; height:100%; object-fit:cover; display:block; }
-  .hero-photo .badge{ position:absolute; left:16px; right:16px; bottom:16px; background:rgba(20,17,15,0.82); backdrop-filter:blur(8px); border-radius:var(--r-md); padding:14px 16px; display:flex; align-items:center; gap:12px; }
-  .hero-photo .badge img{ width:42px; height:42px; border-radius:50%; object-fit:cover; flex:none; }
-  .hero-photo .badge strong{ display:block; font-size:14px; }
-  .hero-photo .badge span{ font-size:12.5px; color:rgba(255,255,255,0.65); }
-  @media(max-width:899px){ .hero-photo{ aspect-ratio:5/4; } }
+  .hero .lead{ margin-top:24px; font-size:clamp(16.5px, 1.5vw, 20px); color:rgba(255,255,255,0.75); max-width:54ch; }
+  .hero .actions{ margin-top:32px; display:flex; flex-wrap:wrap; gap:14px 24px; align-items:center; }
+  .hero .actions .link{ font-weight:700; font-size:15px; color:rgba(255,255,255,0.8); border-bottom:1px solid rgba(255,255,255,0.3); padding-bottom:2px; }
+  .hero .actions .link:hover{ color:#fff; border-color:#fff; }
+  .hero .price-note{ margin-top:18px; font-size:14px; color:rgba(255,255,255,0.55); }
+  .hero .price-note b{ color:#fff; }
+  .hero figure{ margin:0; position:relative; }
+  .hero figure img{ display:block; width:100%; aspect-ratio:4/5; object-fit:cover; border-radius:6px; }
+  .hero figcaption{ margin-top:12px; font-size:13px; color:rgba(255,255,255,0.5); }
+  .proof{ border-top:1px solid var(--night-3); }
+  .proof .wrap{ display:grid; grid-template-columns:repeat(2,1fr); }
+  @media(min-width:800px){ .proof .wrap{ grid-template-columns:repeat(4,1fr); } }
+  .proof div{ padding:22px 0; border-bottom:1px solid var(--night-3); }
+  @media(min-width:800px){ .proof div{ border-bottom:0; } .proof div + div{ border-left:1px solid var(--night-3); padding-left:24px; } }
+  .proof strong{ display:block; font-family:var(--serif); font-size:clamp(26px, 2.6vw, 34px); font-weight:600; color:#fff; line-height:1.1; }
+  .proof span{ font-size:13px; color:rgba(255,255,255,0.55); }
 
-  .head{ max-width:760px; }
-  .center{ text-align:center; margin-left:auto; margin-right:auto; }
-  .center .sub{ margin-left:auto; margin-right:auto; }
+  /* PROBLEMA */
+  .symptoms{ list-style:none; margin:0; padding:0; border-top:1px solid #DDD3C3; }
+  .symptoms li{ display:grid; grid-template-columns:44px 1fr; gap:12px; padding:18px 0; border-bottom:1px solid #DDD3C3; font-size:clamp(16px, 1.35vw, 18.5px); color:var(--ink); }
+  .symptoms li span{ font-family:var(--serif); font-style:italic; color:var(--orange); font-size:18px; }
+  .verdict{ margin-top:30px; font-family:var(--serif); font-size:clamp(22px, 2.4vw, 30px); line-height:1.25; }
+  .verdict em{ font-style:italic; color:var(--orange); }
 
-  /* ANTES x DEPOIS */
-  .compare{ display:grid; gap:14px; margin-top:36px; }
-  @media(min-width:800px){ .compare{ grid-template-columns:1fr 1fr; } }
-  .col{ border-radius:var(--r-lg); padding:26px 24px; }
-  .col h3{ font-size:12.5px; font-weight:800; letter-spacing:0.08em; text-transform:uppercase; margin-bottom:14px; }
-  .col ul{ list-style:none; margin:0; padding:0; display:grid; gap:12px; }
-  .col li{ display:grid; grid-template-columns:22px 1fr; gap:10px; font-size:15.5px; }
-  .col.before{ background:#fff; color:var(--ink-2); }
-  .col.before h3{ color:var(--ink-3); }
-  .col.before li::before{ content:"✕"; color:#C4473A; font-weight:800; }
-  .col.after{ background:var(--night); color:#fff; }
-  .col.after h3{ color:var(--orange-2); }
-  .col.after li::before{ content:"✓"; color:var(--orange); font-weight:800; }
-  .warn{ margin-top:22px; text-align:center; font-family:var(--serif); font-style:italic; font-size:clamp(19px, 2vw, 24px); color:var(--ink); }
+  /* PILARES */
+  .pillars{ display:grid; gap:0; margin-top:48px; border-top:1px solid var(--night-3); }
+  @media(min-width:800px){ .pillars{ grid-template-columns:repeat(4,1fr); } }
+  .pillar{ padding:26px 0; border-bottom:1px solid var(--night-3); }
+  @media(min-width:800px){ .pillar{ border-bottom:0; padding:30px 26px 0 0; } .pillar + .pillar{ border-left:1px solid var(--night-3); padding-left:26px; } }
+  .pillar small{ font-size:12px; font-weight:800; letter-spacing:0.08em; color:var(--orange-2); }
+  .pillar h3{ margin-top:10px; font-family:var(--serif); font-weight:600; font-size:24px; line-height:1.15; color:#fff; }
+  .pillar p{ margin-top:10px; font-size:15px; color:rgba(255,255,255,0.65); }
 
-  /* HISTÓRIA */
-  .split{ display:grid; gap:32px; }
-  @media(min-width:900px){ .split{ grid-template-columns:1fr 1fr; gap:64px; align-items:center; } }
-  .photo{ margin:0; border-radius:var(--r-xl); overflow:hidden; position:relative; }
-  .photo img{ display:block; width:100%; height:auto; aspect-ratio:4/5; object-fit:cover; }
-  .text p{ font-size:clamp(15.5px, 1.3vw, 17.5px); color:var(--ink-2); }
-  .dark .text p{ color:rgba(255,255,255,0.75); }
-  .text p + p{ margin-top:14px; }
-  .text b{ color:var(--ink); }
-  .dark .text b{ color:#fff; }
-  .split .text{ margin-top:20px; }
-  .split .nums{ margin-top:26px; }
-  .quote{ margin-top:22px; padding-left:16px; border-left:3px solid var(--orange); font-family:var(--serif); font-style:italic; font-size:20px; color:var(--ink); }
+  /* DEMONSTRAÇÃO */
+  .tools{ margin-top:56px; display:grid; gap:64px; }
+  .tool{ display:grid; gap:24px; align-items:center; }
+  @media(min-width:960px){ .tool{ grid-template-columns:7fr 5fr; gap:64px; } .tool:nth-child(even) .shot{ order:2; } }
+  .shot{ position:relative; aspect-ratio:16/10; border-radius:10px; background:#fff; border:1px solid #DDD3C3; overflow:hidden; box-shadow:0 30px 60px -40px rgba(20,17,15,0.45); }
+  .shot::before{ content:""; position:absolute; left:0; right:0; top:0; height:30px; background:#F1ECE3; border-bottom:1px solid #DDD3C3; }
+  .shot::after{ content:""; position:absolute; left:14px; top:11px; width:8px; height:8px; border-radius:50%; background:#D6CCBC; box-shadow:14px 0 0 #D6CCBC, 28px 0 0 #D6CCBC; }
+  .shot .slot{ position:absolute; inset:30px 0 0 0; display:grid; place-items:center; text-align:center; padding:20px;
+    background:repeating-linear-gradient(135deg, transparent 0 14px, rgba(149,140,128,0.08) 14px 28px); }
+  .shot .slot span{ display:inline-block; font-size:12.5px; font-weight:700; color:var(--ink-3); border:1.5px dashed #CFC4B2; border-radius:8px; padding:10px 14px; background:rgba(255,255,255,0.8); max-width:34ch; line-height:1.45; }
+  .shot img{ position:absolute; inset:30px 0 0 0; width:100%; height:calc(100% - 30px); object-fit:cover; object-position:top left; }
+  .tool small{ font-size:12px; font-weight:800; letter-spacing:0.08em; text-transform:uppercase; color:var(--orange); }
+  .tool h3{ margin-top:10px; font-family:var(--serif); font-weight:600; font-size:clamp(24px, 2.4vw, 32px); line-height:1.15; }
+  .tool p{ margin-top:12px; font-size:16.5px; color:var(--ink-2); }
+  .tool ul{ margin:14px 0 0; padding:0; list-style:none; display:grid; gap:6px; }
+  .tool li{ font-size:15.5px; padding-left:18px; position:relative; color:var(--ink); }
+  .tool li::before{ content:""; position:absolute; left:0; top:10px; width:8px; height:1.5px; background:var(--orange); }
 
-  /* O QUE É */
-  .is-grid{ display:grid; gap:14px; margin-top:36px; }
-  @media(min-width:800px){ .is-grid{ grid-template-columns:1fr 1.3fr; } }
-  .isnt{ background:var(--night-2); border:1px solid var(--night-3); border-radius:var(--r-lg); padding:24px; display:grid; gap:10px; align-content:start; }
-  .isnt p{ color:rgba(255,255,255,0.7); font-size:15.5px; }
-  .isnt p::before{ content:"✕ "; color:#E5484D; font-weight:800; }
-  .is{ background:var(--orange); color:var(--night); border-radius:var(--r-lg); padding:26px 24px; }
-  .is strong{ display:block; font-family:var(--serif); font-size:clamp(22px, 2.4vw, 30px); line-height:1.15; font-weight:700; }
-  .is p{ margin-top:10px; font-size:15.5px; }
+  /* MÉTODO */
+  .phases{ margin-top:48px; border-top:1px solid #DDD3C3; }
+  .phase{ display:grid; gap:14px; padding:28px 0; border-bottom:1px solid #DDD3C3; }
+  @media(min-width:900px){ .phase{ grid-template-columns:3fr 9fr; gap:48px; } }
+  .phase-name small{ font-size:12px; font-weight:800; letter-spacing:0.08em; color:var(--orange); text-transform:uppercase; }
+  .phase-name h3{ margin-top:6px; font-family:var(--serif); font-weight:600; font-size:24px; line-height:1.15; }
+  .mod{ display:grid; grid-template-columns:44px 1fr; gap:10px; padding:4px 0 14px; }
+  .mod:last-child{ padding-bottom:0; }
+  .mod .n{ font-family:var(--serif); font-style:italic; color:var(--ink-3); font-size:18px; }
+  .mod strong{ display:block; font-size:16.5px; }
+  .mod p{ font-size:15px; color:var(--ink-2); margin-top:2px; }
+
+  /* FUNDADOR */
+  .founder{ display:grid; gap:40px; }
+  @media(min-width:960px){ .founder{ grid-template-columns:5fr 7fr; gap:80px; align-items:start; } }
+  .founder-photos{ display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+  .founder-photos img{ width:100%; display:block; object-fit:cover; border-radius:6px; }
+  .founder-photos img:first-child{ grid-column:1 / -1; aspect-ratio:4/3; object-position:center 30%; }
+  .founder-photos img:not(:first-child){ aspect-ratio:1; }
+  .founder .sign{ margin-top:26px; font-family:var(--serif); font-style:italic; font-size:22px; color:var(--ink); }
+  .founder .sign small{ display:block; font-family:var(--sans); font-style:normal; font-size:13px; color:var(--ink-3); margin-top:2px; }
 
   /* PARA QUEM */
-  .who-grid{ display:grid; gap:14px; margin-top:36px; }
-  @media(min-width:800px){ .who-grid{ grid-template-columns:1fr 1fr; } }
-
-  /* MÓDULOS */
-  .mods{ margin-top:36px; display:grid; gap:10px; }
-  @media(min-width:900px){ .mods{ grid-template-columns:1fr 1fr; } }
-  details.mod{ background:#fff; border-radius:var(--r-md); border:1.5px solid transparent; transition:border-color .15s; }
-  details.mod[open]{ border-color:var(--orange); }
-  details.mod summary{ list-style:none; cursor:pointer; display:grid; grid-template-columns:44px 1fr 20px; gap:12px; align-items:center; padding:16px; }
-  details.mod summary::-webkit-details-marker{ display:none; }
-  .mod .n{ font-family:var(--serif); font-weight:700; font-size:24px; color:var(--orange); }
-  .mod .t small{ display:block; font-size:11.5px; font-weight:800; letter-spacing:0.06em; text-transform:uppercase; color:var(--ink-3); }
-  .mod .t strong{ display:block; font-size:15.5px; line-height:1.3; }
-  .mod .plus{ font-size:20px; color:var(--ink-3); transition:transform .2s; }
-  details.mod[open] .plus{ transform:rotate(45deg); color:var(--orange); }
-  .mod p{ padding:0 16px 16px 72px; color:var(--ink-2); font-size:14.5px; }
-
-  /* INCLUSO + BÔNUS */
-  .inc{ display:grid; grid-template-columns:repeat(2,1fr); gap:10px; margin-top:30px; }
-  @media(min-width:800px){ .inc{ grid-template-columns:repeat(3,1fr); } }
-  .inc div{ background:var(--night-2); border:1px solid var(--night-3); border-radius:var(--r-md); padding:18px; font-weight:700; font-size:15px; }
-  .inc div::before{ content:""; display:block; width:10px; height:10px; border-radius:50%; background:var(--orange); margin-bottom:12px; }
-  .bonus{ margin-top:44px; display:grid; gap:10px; }
-  .bonus-row{ display:grid; grid-template-columns:1fr auto; gap:12px; align-items:center; background:rgba(255,255,255,0.04); border:1px dashed var(--night-3); border-radius:var(--r-md); padding:16px 18px; }
-  .bonus-row strong{ font-size:15.5px; }
-  .bonus-row span{ font-size:13px; color:rgba(255,255,255,0.55); text-decoration:line-through; }
-  .bonus-row em{ font-style:normal; display:block; font-size:12px; font-weight:800; color:var(--orange-2); text-transform:uppercase; letter-spacing:0.05em; }
+  .fit{ display:grid; gap:40px; margin-top:44px; }
+  @media(min-width:900px){ .fit{ grid-template-columns:1fr 1fr; gap:80px; } }
+  .fit h3{ font-size:13px; font-weight:800; letter-spacing:0.08em; text-transform:uppercase; padding-bottom:14px; border-bottom:2px solid var(--ink); }
+  .fit .no h3{ color:var(--ink-3); border-color:#DDD3C3; }
+  .fit ul{ list-style:none; margin:0; padding:0; }
+  .fit li{ padding:16px 0; border-bottom:1px solid #DDD3C3; font-size:16.5px; }
+  .fit .no li{ color:var(--ink-2); }
 
   /* OFERTA */
-  .offer-grid{ display:grid; gap:30px; }
-  @media(min-width:900px){ .offer-grid{ grid-template-columns:1fr 1fr; gap:56px; align-items:start; } }
-  .price-card{ background:#fff; border-radius:var(--r-xl); padding:30px 26px; box-shadow:0 30px 60px -36px rgba(20,17,15,0.5); border:2px solid var(--orange); }
-  .price-card .old{ color:var(--ink-3); font-size:15px; }
-  .price-card .old s{ font-weight:700; }
-  .price-card .new{ font-family:var(--serif); font-weight:800; font-size:clamp(54px, 6vw, 76px); line-height:1; margin-top:6px; }
-  .price-card .new small{ font-family:var(--sans); font-size:15px; font-weight:600; color:var(--ink-2); margin-left:6px; }
-  .price-card ul{ list-style:none; margin:20px 0 22px; padding:0; display:grid; gap:8px; }
-  .price-card li{ font-size:15px; padding-left:26px; position:relative; }
-  .price-card li::before{ content:"✓"; position:absolute; left:2px; color:var(--orange); font-weight:800; }
-  .guarantee{ margin-top:20px; display:grid; grid-template-columns:56px 1fr; gap:14px; align-items:center; background:var(--cream-2); border-radius:var(--r-md); padding:16px; }
-  .guarantee .seal{ width:56px; height:56px; border-radius:50%; background:var(--night); color:var(--orange-2); display:grid; place-items:center; font-family:var(--serif); font-weight:800; font-size:12px; text-align:center; line-height:1.1; }
-  .guarantee p{ font-size:14px; color:var(--ink-2); }
-  .form-card{ background:var(--night); color:#fff; border-radius:var(--r-xl); padding:28px 24px; scroll-margin-top:20px; }
-  .form-card h3{ font-family:var(--serif); font-weight:700; font-size:26px; line-height:1.15; }
-  .form-card > p{ margin:8px 0 18px; color:rgba(255,255,255,0.7); font-size:15px; }
+  .offer{ display:grid; gap:40px; margin-top:48px; }
+  @media(min-width:960px){ .offer{ grid-template-columns:7fr 5fr; gap:64px; align-items:start; } }
+  .inc-list{ border-top:1px solid var(--night-3); }
+  .inc-row{ display:grid; grid-template-columns:1fr auto; gap:16px; padding:16px 0; border-bottom:1px solid var(--night-3); align-items:baseline; }
+  .inc-row strong{ font-size:16.5px; font-weight:700; color:#fff; }
+  .inc-row p{ font-size:14px; color:rgba(255,255,255,0.55); margin-top:2px; }
+  .inc-row span{ font-size:13.5px; color:rgba(255,255,255,0.5); white-space:nowrap; }
+  .inc-row span s{ color:rgba(255,255,255,0.4); }
+  .inc-row span b{ color:var(--orange-2); font-weight:800; }
+  .sub-h{ font-size:12px; font-weight:800; letter-spacing:0.08em; text-transform:uppercase; color:rgba(255,255,255,0.45); margin:36px 0 10px; }
+  .sub-h:first-child{ margin-top:0; }
+  .access{ margin-top:28px; display:grid; gap:10px; }
+  .access p{ font-size:15px; color:rgba(255,255,255,0.7); }
+  .access b{ color:#fff; }
+  .box{ background:var(--cream); color:var(--ink); border-radius:12px; padding:30px 26px; scroll-margin-top:24px; }
+  @media(min-width:960px){ .box{ position:sticky; top:24px; } }
+  .box .old{ font-size:14.5px; color:var(--ink-3); }
+  .box .price{ font-family:var(--serif); font-weight:600; font-size:clamp(56px, 6vw, 76px); line-height:1; margin-top:4px; }
+  .box .price small{ font-family:var(--sans); font-size:15px; font-weight:600; color:var(--ink-2); margin-left:6px; }
+  .box .cond{ font-size:14px; color:var(--ink-2); margin:8px 0 22px; }
+  .box .guar{ margin-top:18px; padding-top:16px; border-top:1px solid #DDD3C3; font-size:13.5px; color:var(--ink-2); }
+  .box .guar b{ color:var(--ink); }
+  .box .form input, .box .form select{ border-color:#DDD3C3; }
+  .box .form-ok p{ color:var(--ink-2); }
 
   /* FAQ */
-  .faq{ margin-top:30px; display:grid; gap:10px; max-width:820px; margin-left:auto; margin-right:auto; }
-  .faq details{ background:#fff; border-radius:var(--r-md); }
-  .faq summary{ list-style:none; cursor:pointer; padding:18px 20px; font-weight:700; font-size:16px; display:flex; justify-content:space-between; gap:12px; }
+  .faq{ margin-top:44px; border-top:1px solid #DDD3C3; }
+  .faq details{ border-bottom:1px solid #DDD3C3; }
+  .faq summary{ list-style:none; cursor:pointer; padding:22px 0; font-weight:700; font-size:clamp(16px, 1.4vw, 18.5px); display:flex; justify-content:space-between; gap:16px; }
   .faq summary::-webkit-details-marker{ display:none; }
-  .faq summary::after{ content:"+"; color:var(--orange); font-size:22px; line-height:1; transition:transform .2s; }
+  .faq summary::after{ content:"+"; color:var(--orange); font-size:24px; line-height:1; transition:transform .2s; flex:none; }
   .faq details[open] summary::after{ transform:rotate(45deg); }
-  .faq p{ padding:0 20px 18px; color:var(--ink-2); font-size:15px; }
+  .faq p{ padding:0 0 22px; color:var(--ink-2); font-size:16px; max-width:70ch; }
 
   /* FINAL */
-  .final{ text-align:center; }
-  .final .title{ max-width:18ch; margin:0 auto; }
-  .final .sub{ margin:14px auto 0; }
-  .final .btn{ margin-top:26px; }
+  .final{ text-align:left; }
+  .final .h2{ max-width:16ch; }
+  .final .row{ display:grid; gap:28px; }
+  @media(min-width:900px){ .final .row{ grid-template-columns:1fr auto; align-items:end; } }
 
-  /* barra fixa no celular */
-  .sticky-cta{ position:fixed; left:12px; right:12px; bottom:12px; z-index:20; display:flex; transform:translateY(140%); transition:transform .25s; }
+  .sticky-cta{ position:fixed; left:12px; right:12px; bottom:12px; z-index:20; transform:translateY(140%); transition:transform .25s; }
   .sticky-cta.show{ transform:none; }
   .sticky-cta .btn{ width:100%; box-shadow:0 14px 30px -10px rgba(0,0,0,0.5); }
-  @media(min-width:900px){ .sticky-cta{ display:none; } }
+  @media(min-width:960px){ .sticky-cta{ display:none; } }
 </style>
 </head>
 <body>
 
+<!-- 1. HERO -->
 <header class="hero">
-  <nav class="nav"><div class="wrap">
+  <div class="top"><div class="wrap">
     <a class="name" href="/">Guilherme Gouvêa</a>
-    <div class="links"><a href="#metodo">O método</a><a href="#modulos">Módulos</a><a href="#oferta">Lista de espera</a><a href="#faq">Dúvidas</a></div>
-  </div></nav>
+    <nav><a href="#problema">O problema</a><a href="#ferramentas">O que você implementa</a><a href="#metodo">Módulos</a><a href="#guilherme">Quem ensina</a><a href="#faq">Dúvidas</a></nav>
+    <a class="cta" href="#inscricao">Lista de espera</a>
+  </div></div>
+
   <div class="wrap hero-grid">
     <div>
-      <span class="pill">MEP · Método Escritório Próspero</span>
-      <h1>Pare de depender de indicação. Construa um escritório <em>lucrativo e previsível.</em></h1>
-      <p class="lead">O método para engenheiros e arquitetos operarem o próprio escritório como uma empresa de verdade: captação ativa, processos claros e as ferramentas reais da A12 Engenharia.</p>
-      <div class="ctas">
-        <a class="btn btn-main" href="#oferta">Entrar na lista de espera →</a>
-        <a class="btn btn-glass" href="#modulos">Ver os 10 módulos</a>
+      <p class="tag"><b>MEP</b> · Método Escritório Próspero · para engenheiros e arquitetos</p>
+      <h1>Você já sabe projetar. Agora aprenda a <em>construir o escritório.</em></h1>
+      <p class="lead">O método que estrutura a A12 Engenharia, organizado para você aplicar no seu escritório: captar clientes sem depender de indicação, precificar, fechar propostas, organizar as finanças e trabalhar com processo.</p>
+      <div class="actions">
+        <a class="btn btn-main" href="#inscricao">Entrar na lista de espera</a>
+        <a class="link" href="#ferramentas">Ver o que você vai implementar</a>
       </div>
-      <p class="mini">Gratuito para entrar na lista · Condição especial para a primeira turma</p>
+      <p class="price-note">Primeira turma: <b>R$ 297</b> para quem estiver na lista (valor previsto R$ 497). Garantia de 7 dias.</p>
     </div>
-    <div class="hero-photo">
-      <img src="/img/obra-2.jpg" alt="Guilherme em obra, consultando o projeto no tablet">
-      <div class="badge">
-        <img src="/img/avatar.jpg" alt="">
-        <div><strong>Eng. Guilherme Gouvêa</strong><span>Criador do MEP · Fundador da A12 Engenharia</span></div>
-      </div>
-    </div>
+    <figure>
+      <img src="/img/obra.jpg" alt="Guilherme Gouvêa em obra, conferindo o projeto" width="900" height="1125">
+      <figcaption>Guilherme Gouvêa em obra da A12 Engenharia.</figcaption>
+    </figure>
   </div>
+
+  <div class="proof"><div class="wrap">
+    <div><strong>Desde 2020</strong><span>à frente da A12 Engenharia</span></div>
+    <div><strong>+200</strong><span>AVCBs emitidos</span></div>
+    <div><strong>9 estados</strong><span>com projetos entregues</span></div>
+    <div><strong>+20 cidades</strong><span>atendidas</span></div>
+  </div></div>
 </header>
 
-<div class="dark" style="padding:26px 0 30px">
-  <div class="ticker" aria-hidden="true">
-    <div class="ticker-track">
-      <span>Captação ativa</span><span>CRM de propostas</span><span>Precificação</span><span>Processos</span><span>Documentos padronizados</span><span>Planejamento</span>
-      <span>Captação ativa</span><span>CRM de propostas</span><span>Precificação</span><span>Processos</span><span>Documentos padronizados</span><span>Planejamento</span>
-    </div>
-  </div>
-</div>
-
-<!-- PROBLEMA -->
-<section class="block">
-  <div class="wrap">
-    <div class="head center">
-      <span class="eyebrow">O problema</span>
-      <h2 class="title">A faculdade te ensinou a projetar. <em>Ninguém te ensinou a ter um escritório.</em></h2>
-      <p class="sub">Não é falta de competência técnica. É falta de processo.</p>
-    </div>
-    <div class="compare">
-      <div class="col before">
-        <h3>Hoje</h3>
-        <ul>
-          <li>Depende de indicação para conseguir clientes</li>
-          <li>Não tem processos internos</li>
-          <li>Não tem CRM de leads nem de projetos</li>
-          <li>Não sabe quanto cobrar nem quanto lucra de fato</li>
-          <li>Não sabe quando vai entrar o próximo cliente</li>
-        </ul>
-      </div>
-      <div class="col after">
-        <h3>Depois do MEP</h3>
-        <ul>
-          <li>Capta clientes de forma ativa</li>
-          <li>Opera com processos claros e replicáveis</li>
-          <li>Tem CRM de leads, propostas e projetos</li>
-          <li>Sabe precificar e enxerga o lucro real</li>
-          <li>Cresce de forma previsível</li>
-        </ul>
-      </div>
-    </div>
-    <p class="warn">Cada mês sem processo de captação é um mês apostando na sorte.</p>
-  </div>
-</section>
-
-<!-- HISTÓRIA -->
-<section class="block" style="background:#fff">
-  <div class="wrap split">
-    <figure class="photo"><img src="/img/obra.jpg" alt="Guilherme em obra conferindo o projeto" loading="lazy"></figure>
+<!-- 2. PROBLEMA / IDENTIFICAÇÃO -->
+<section class="s" id="problema">
+  <div class="wrap two">
     <div>
-      <span class="eyebrow">De onde veio o MEP</span>
-      <h2 class="title">Eu vivi exatamente <em>o que você vive hoje.</em></h2>
-      <div class="text">
-        <p>Um mês cheio de projetos, o seguinte vazio. Dependendo de indicação para saber se teria trabalho. Sem processo, sem CRM, sem controle real do que entrava e saía.</p>
-        <p>Fui construindo, dentro da <b>A12 Engenharia</b>, os processos que hoje formam o MEP. Não na teoria: no dia a dia, testando, errando e ajustando até funcionar.</p>
-      </div>
-      <p class="quote">O MEP é o método que eu queria ter tido quando abri o meu escritório.</p>
-      <div class="nums">
-        <div><strong><span>+</span>200</strong><small>AVCBs emitidos</small></div>
-        <div><strong><span>+</span>20</strong><small>projetos de instalações</small></div>
-        <div><strong>9</strong><small>estados atendidos</small></div>
-        <div><strong>2020</strong><small>empreendendo desde</small></div>
-      </div>
+      <p class="kicker"><b>01</b> O problema</p>
+      <h2 class="h2">Competência técnica não enche a <em>agenda de projetos.</em></h2>
+    </div>
+    <div class="prose">
+      <p>A faculdade forma bons técnicos. Mas quem decide abrir o próprio escritório descobre, sozinho, que precisa também vender, cobrar, negociar, organizar e gerir. E é aí que a maioria trava.</p>
+      <ul class="symptoms" style="margin-top:28px">
+        <li><span>a</span>O trabalho depende de indicação, e você não sabe de onde vem o próximo cliente.</li>
+        <li><span>b</span>Cada orçamento é um chute: você não sabe quanto cobrar nem quanto sobra no fim.</li>
+        <li><span>c</span>Propostas são enviadas e esquecidas, sem acompanhamento.</li>
+        <li><span>d</span>O dinheiro do escritório e o pessoal estão na mesma conta.</li>
+        <li><span>e</span>Arquivos, contratos e versões estão espalhados entre WhatsApp, e-mail e desktop.</li>
+        <li><span>f</span>Os dias passam apagando incêndio, sem tempo para crescer.</li>
+      </ul>
+      <p class="verdict">Não é falta de talento. <em>É falta de método.</em></p>
     </div>
   </div>
 </section>
 
-<!-- O QUE É -->
-<section class="block dark" id="metodo">
+<!-- 3. OPORTUNIDADE / SOLUÇÃO -->
+<section class="s dark" id="solucao">
   <div class="wrap">
-    <div class="head">
-      <span class="eyebrow">O que é o MEP</span>
-      <h2 class="title">Não é um curso de Instagram. <em>É o sistema do escritório.</em></h2>
+    <p class="kicker"><b>02</b> A solução</p>
+    <div class="two" style="align-items:end">
+      <h2 class="h2">Um escritório é um sistema. <em>E sistema se constrói.</em></h2>
+      <div class="prose">
+        <p>O MEP é o caminho estruturado para montar esse sistema, na ordem certa. Não é um curso de marketing nem de Instagram. É gestão de escritório aplicada à realidade de quem projeta: <b>estrutura, clientes, dinheiro e operação.</b></p>
+      </div>
     </div>
-    <div class="is-grid">
-      <div class="isnt">
-        <p>Não é um curso de marketing.</p>
-        <p>Não é um curso sobre Instagram.</p>
-        <p>Não é uma coleção de aulas soltas.</p>
-      </div>
-      <div class="is">
-        <strong>É o sistema completo para operar um escritório de engenharia ou arquitetura lucrativo.</strong>
-        <p>Mentalidade, captação, estrutura, processos e operação. O Instagram entra só como ferramenta, não como plano principal.</p>
-      </div>
+    <div class="pillars">
+      <div class="pillar"><small>Pilar 1</small><h3>Estrutura</h3><p>Mentalidade de dono, planejamento, metas e a organização digital e documental do escritório.</p></div>
+      <div class="pillar"><small>Pilar 2</small><h3>Clientes e vendas</h3><p>Captação ativa, posicionamento, propostas, acompanhamento e fechamento.</p></div>
+      <div class="pillar"><small>Pilar 3</small><h3>Dinheiro</h3><p>Precificação, controle financeiro e clareza sobre o lucro real de cada mês.</p></div>
+      <div class="pillar"><small>Pilar 4</small><h3>Operação</h3><p>Processos, checklists e fluxos para os projetos andarem sem depender da sua memória.</p></div>
     </div>
   </div>
 </section>
 
-<!-- PARA QUEM -->
-<section class="block">
+<!-- 4. DEMONSTRAÇÃO -->
+<section class="s" id="ferramentas">
   <div class="wrap">
-    <div class="head center">
-      <span class="eyebrow">Para quem é</span>
-      <h2 class="title">Feito para quem está <em>construindo.</em></h2>
-      <p class="sub">Não para quem já tem um escritório grande e consolidado.</p>
+    <p class="kicker"><b>03</b> O que você vai implementar</p>
+    <div class="two" style="align-items:end">
+      <h2 class="h2">As ferramentas que <em>rodam a A12 hoje.</em></h2>
+      <div class="prose"><p>No MEP você não recebe só aulas. Você recebe as ferramentas que usamos no dia a dia da A12 Engenharia e aprende a colocar cada uma para funcionar no seu escritório.</p></div>
     </div>
-    <div class="who-grid">
-      <div class="col after">
-        <h3>É para você que</h3>
-        <ul>
-          <li>Está começando a estruturar o próprio escritório</li>
-          <li>Quer empreender e construir o seu futuro, não só executar projetos</li>
-          <li>Ainda não tem processos e sente o caos no dia a dia</li>
-          <li>Está disposto a aplicar, testar e ajustar na prática</li>
-        </ul>
-      </div>
-      <div class="col before">
-        <h3>Não é para você que</h3>
-        <ul>
-          <li>Já tem um escritório grande, com processos rodando</li>
-          <li>Busca uma solução corporativa para uma operação madura</li>
-          <li>Procura atalho ou resultado sem aplicar nada</li>
-        </ul>
-      </div>
-    </div>
-  </div>
-</section>
 
-<!-- MÓDULOS -->
-<section class="block" id="modulos" style="background:var(--cream-2)">
-  <div class="wrap">
-    <div class="head">
-      <span class="eyebrow">O sistema, em 10 módulos</span>
-      <h2 class="title">Cada módulo entrega <em>uma peça do seu escritório.</em></h2>
-      <p class="sub">Do primeiro dia ao plano de ação. Toque em cada módulo para ver o que você leva.</p>
-    </div>
-    <div class="mods">
-      <details class="mod"><summary><span class="n">01</span><span class="t"><small>Boas-vindas ao MEP</small><strong>Entenda onde você está e para onde vai</strong></span><span class="plus">+</span></summary><p>O mapa do método: como cada módulo se conecta e o que esperar de cada etapa da transformação do seu escritório.</p></details>
-      <details class="mod"><summary><span class="n">02</span><span class="t"><small>Fundamentos do Escritório Próspero</small><strong>Pare de pensar como projetista e decida como dono</strong></span><span class="plus">+</span></summary><p>Você sai da lógica de "fazer projeto" e entra na lógica de "operar um negócio", a virada que sustenta todo o resto.</p></details>
-      <details class="mod"><summary><span class="n">03</span><span class="t"><small>Planejamento e Estrutura</small><strong>Estruture o escritório antes de correr atrás de cliente</strong></span><span class="plus">+</span></summary><p>Metas e a arquitetura inicial do negócio que vai sustentar o crescimento sem virar bagunça.</p></details>
-      <details class="mod"><summary><span class="n">04</span><span class="t"><small>Organização Digital</small><strong>Encontre qualquer arquivo em segundos</strong></span><span class="plus">+</span></summary><p>Sua estrutura de pastas sai do caos entre desktop, WhatsApp e e-mail e entra em um sistema único, o mesmo da A12.</p></details>
-      <details class="mod"><summary><span class="n">05</span><span class="t"><small>Documentos e Padronização</small><strong>Nunca mais monte contrato e proposta do zero</strong></span><span class="plus">+</span></summary><p>Modelos e processos de documentação da própria A12, prontos para adaptar ao seu escritório.</p></details>
-      <details class="mod"><summary><span class="n">06</span><span class="t"><small>CRM Comercial e Captação</small><strong>Consiga clientes sem esperar indicação</strong></span><span class="plus">+</span></summary><p>Um processo próprio de prospecção, abordagem e follow-up, com o CRM que a A12 usa para captar clientes de forma ativa.</p></details>
-      <details class="mod"><summary><span class="n">07</span><span class="t"><small>CRM de Propostas e Fechamentos</small><strong>Saiba onde está cada proposta e feche mais</strong></span><span class="plus">+</span></summary><p>Controle de propostas, acompanhamento e técnicas de fechamento para parar de perder cliente por falta de follow-up.</p></details>
-      <details class="mod"><summary><span class="n">08</span><span class="t"><small>CRM de Projetos e Processos</small><strong>Rode os projetos com processo, não de memória</strong></span><span class="plus">+</span></summary><p>Organização dos projetos em andamento, fluxos e checklists para o escritório funcionar com previsibilidade.</p></details>
-      <details class="mod"><summary><span class="n">09</span><span class="t"><small>Marketing e Posicionamento</small><strong>O Instagram como canal, não como plano</strong></span><span class="plus">+</span></summary><p>Autoridade e presença online usadas como ferramenta de captação, com consistência e sem depender de viralizar.</p></details>
-      <details class="mod"><summary><span class="n">10</span><span class="t"><small>Plano de Implementação</small><strong>Saia com um plano de ação, não só com aulas</strong></span><span class="plus">+</span></summary><p>Você fecha o método com um plano prático para aplicar tudo no seu escritório nas semanas seguintes.</p></details>
-    </div>
-  </div>
-</section>
-
-<!-- INCLUSO -->
-<section class="block dark">
-  <div class="wrap">
-    <div class="head">
-      <span class="eyebrow">O que está incluso</span>
-      <h2 class="title">As mesmas ferramentas que <em>rodam a A12 hoje.</em></h2>
-      <p class="sub">Aplicadas dentro do seu escritório, passo a passo. Não é um pacote de arquivos para você se virar sozinho.</p>
-    </div>
-    <div class="inc">
-      <div>Planilha Financeira da A12</div>
-      <div>CRM de Propostas da A12</div>
-      <div>Estrutura de Pastas da A12</div>
-      <div>Modelos de Documentos da A12</div>
-      <div>Comunidade de alunos</div>
-      <div>Atualizações do método</div>
-    </div>
-    <div class="bonus">
-      <p class="eyebrow" style="margin:0 0 4px">Bônus da turma de lançamento</p>
-      <div class="bonus-row"><div><em>Bônus 1</em><strong>Comunidade de Alunos do MEP</strong></div><span>R$ 197</span></div>
-      <div class="bonus-row"><div><em>Bônus 2</em><strong>Modelos de Proposta e Contrato</strong></div><span>R$ 197</span></div>
-      <div class="bonus-row"><div><em>Bônus 3</em><strong>Processos Operacionais da A12</strong></div><span>R$ 697</span></div>
-      <div class="bonus-row"><div><em>Bônus 4</em><strong>Anos de aprendizado empreendendo, resumidos para acelerar o seu escritório</strong></div><span style="text-decoration:none">Imensurável</span></div>
-    </div>
-  </div>
-</section>
-
-<!-- OFERTA + FORMULÁRIO -->
-<section class="block" id="oferta">
-  <div class="wrap">
-    <div class="head center" style="margin-bottom:36px">
-      <span class="eyebrow">Lista de espera aberta</span>
-      <h2 class="title">Quanto vale um escritório que <em>não depende de sorte?</em></h2>
-      <p class="sub">Se o MEP te ajudar a fechar um único projeto a mais, o investimento já se pagou. E o sistema continua trabalhando por anos.</p>
-    </div>
-    <div class="offer-grid">
-      <div class="price-card">
-        <p class="old">Investimento previsto: <s>R$ 497</s></p>
-        <p class="new">R$ 297<small>à vista</small></p>
-        <p style="color:var(--ink-2); font-size:14.5px; margin-top:6px">Condição exclusiva para quem entrar na lista de espera da primeira turma.</p>
-        <ul>
-          <li>10 módulos completos</li>
-          <li>Planilha Financeira e CRM de Propostas da A12</li>
-          <li>Estrutura de pastas e modelos de documentos</li>
-          <li>Comunidade, atualizações e os 4 bônus</li>
-        </ul>
-        <div class="guarantee">
-          <div class="seal">Garantia</div>
-          <p>Se depois de acessar você sentir que o método não é para o momento do seu escritório, é só pedir o reembolso dentro do prazo de garantia.</p>
+    <div class="tools">
+      <div class="tool">
+        <!-- ESPAÇO PARA IMAGEM REAL: substitua o .slot por <img src="/img/mep/planilha-financeira.jpg" alt="..."> -->
+        <div class="shot"><div class="slot"><span>Espaço para o print real da Planilha Financeira da A12</span></div></div>
+        <div>
+          <small>Finanças</small>
+          <h3>Planilha Financeira da A12</h3>
+          <p>O controle financeiro que usamos no escritório, para separar o dinheiro da empresa do pessoal e enxergar o lucro real.</p>
+          <ul><li>Receitas e despesas em um só lugar</li><li>Fluxo de caixa</li><li>Base para precificar com segurança</li></ul>
         </div>
       </div>
 
-      <div class="form-card form-wrap" id="lista">
-        <h3>Entre na lista de espera</h3>
-        <p>Leva menos de 1 minuto. Entrar na lista não cobra nada agora.</p>
+      <div class="tool">
+        <!-- ESPAÇO PARA IMAGEM REAL: substitua o .slot por <img src="/img/mep/crm-propostas.jpg" alt="..."> -->
+        <div class="shot"><div class="slot"><span>Espaço para o print real do CRM de Propostas da A12</span></div></div>
+        <div>
+          <small>Vendas</small>
+          <h3>CRM de Propostas</h3>
+          <p>Cada proposta enviada com etapa, data e próximo passo. Para parar de perder cliente por falta de acompanhamento.</p>
+          <ul><li>Controle de propostas e fechamentos</li><li>Rotina de follow-up</li><li>Visão do que está para entrar</li></ul>
+        </div>
+      </div>
+
+      <div class="tool">
+        <!-- ESPAÇO PARA IMAGEM REAL: substitua o .slot por <img src="/img/mep/projetos.jpg" alt="..."> -->
+        <div class="shot"><div class="slot"><span>Espaço para o print real da organização de projetos da A12</span></div></div>
+        <div>
+          <small>Operação</small>
+          <h3>Organização de projetos e processos</h3>
+          <p>Fluxos e checklists para acompanhar os projetos em andamento e os processos operacionais que a A12 usa internamente.</p>
+          <ul><li>Projetos em andamento organizados</li><li>Checklists por etapa</li><li>Processos operacionais da A12</li></ul>
+        </div>
+      </div>
+
+      <div class="tool">
+        <!-- ESPAÇO PARA IMAGEM REAL: substitua o .slot por <img src="/img/mep/documentos.jpg" alt="..."> -->
+        <div class="shot"><div class="slot"><span>Espaço para o print real dos modelos de documentos e da estrutura de pastas</span></div></div>
+        <div>
+          <small>Organização</small>
+          <h3>Modelos de documentos e estrutura de pastas</h3>
+          <p>Contratos, propostas e documentos padronizados, e uma estrutura de pastas para encontrar qualquer arquivo em segundos.</p>
+          <ul><li>Modelos de proposta e contrato</li><li>Documentos padronizados da A12</li><li>Estrutura de pastas pronta para copiar</li></ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 5. MÉTODO -->
+<section class="s" id="metodo" style="background:#EFE8DC">
+  <div class="wrap">
+    <p class="kicker"><b>04</b> O método</p>
+    <div class="two" style="align-items:end">
+      <h2 class="h2">10 módulos, em <em>quatro fases.</em></h2>
+      <div class="prose"><p>Cada fase prepara a seguinte: primeiro a base, depois a organização, então os clientes e, por fim, o plano para implementar tudo.</p></div>
+    </div>
+    <div class="phases">
+      <div class="phase">
+        <div class="phase-name"><small>Fase 1</small><h3>A base</h3></div>
+        <div>
+          <div class="mod"><span class="n">01</span><div><strong>Boas-vindas ao MEP</strong><p>O mapa do método e como cada módulo se conecta.</p></div></div>
+          <div class="mod"><span class="n">02</span><div><strong>Fundamentos do Escritório Próspero</strong><p>A virada de quem faz projeto para quem opera um negócio.</p></div></div>
+          <div class="mod"><span class="n">03</span><div><strong>Planejamento e Estrutura da Empresa</strong><p>Metas e a estrutura inicial que sustenta o crescimento.</p></div></div>
+        </div>
+      </div>
+      <div class="phase">
+        <div class="phase-name"><small>Fase 2</small><h3>A organização</h3></div>
+        <div>
+          <div class="mod"><span class="n">04</span><div><strong>Organização Digital do Escritório</strong><p>A estrutura de pastas da A12, para sair do caos de arquivos.</p></div></div>
+          <div class="mod"><span class="n">05</span><div><strong>Gestão de Documentos e Padronização</strong><p>Modelos de contratos, propostas e documentos prontos para adaptar.</p></div></div>
+          <div class="mod"><span class="n">08</span><div><strong>CRM de Projetos e Processos Internos</strong><p>Fluxos e checklists para os projetos andarem com previsibilidade.</p></div></div>
+        </div>
+      </div>
+      <div class="phase">
+        <div class="phase-name"><small>Fase 3</small><h3>Os clientes</h3></div>
+        <div>
+          <div class="mod"><span class="n">06</span><div><strong>CRM Comercial e Captação de Clientes</strong><p>Prospecção, abordagem e follow-up para captar de forma ativa.</p></div></div>
+          <div class="mod"><span class="n">07</span><div><strong>CRM de Propostas e Fechamentos</strong><p>Controle de propostas e técnicas para fechar mais.</p></div></div>
+          <div class="mod"><span class="n">09</span><div><strong>Marketing, Conteúdo e Posicionamento</strong><p>Presença online como canal de captação, sem depender de viralizar.</p></div></div>
+        </div>
+      </div>
+      <div class="phase">
+        <div class="phase-name"><small>Fase 4</small><h3>A implementação</h3></div>
+        <div>
+          <div class="mod"><span class="n">10</span><div><strong>Construindo seu Plano de Implementação</strong><p>Você termina com um plano prático para aplicar tudo nas semanas seguintes.</p></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 6. FUNDADOR -->
+<section class="s" id="guilherme">
+  <div class="wrap founder">
+    <div class="founder-photos">
+      <img src="/img/obra-2.jpg" alt="Guilherme em obra consultando o projeto no tablet" loading="lazy">
+      <img src="/img/hero.jpg" alt="Retrato de Guilherme Gouvêa" loading="lazy" style="object-position:center 20%">
+      <img src="/img/estudando.jpg" alt="Guilherme estudando" loading="lazy">
+    </div>
+    <div>
+      <p class="kicker"><b>05</b> Quem ensina</p>
+      <h2 class="h2">Eu montei o meu escritório <em>sem esse mapa.</em></h2>
+      <div class="prose" style="margin-top:24px">
+        <p>Sou Guilherme Gouvêa, engenheiro civil e fundador da <b>A12 Engenharia</b>. Empreendo desde 2020.</p>
+        <p>No começo, achei que precisava fazer de tudo: reforma, obra, interiores, AVCB, usucapião. Tinha mês cheio de projeto e mês vazio. Dependia de indicação, não sabia direito quanto cobrar e não tinha controle do que entrava e saía.</p>
+        <p>Fui construindo a A12 na prática: testando, errando e ajustando processos, planilhas, modelos e a forma de captar clientes. Hoje o escritório já emitiu <b>mais de 200 AVCBs</b> e entregou projetos em <b>9 estados e mais de 20 cidades.</b></p>
+        <p>O MEP é esse caminho organizado. <b>É o método que eu queria ter tido quando abri o meu escritório.</b></p>
+      </div>
+      <p class="sign">Guilherme Gouvêa<small>Engenheiro civil · Fundador da A12 Engenharia</small></p>
+    </div>
+  </div>
+</section>
+
+<!-- 7. PARA QUEM -->
+<section class="s" style="background:#fff">
+  <div class="wrap">
+    <p class="kicker"><b>06</b> Para quem é</p>
+    <h2 class="h2">Feito para quem está <em>construindo.</em></h2>
+    <div class="fit">
+      <div>
+        <h3>O MEP é para você que</h3>
+        <ul>
+          <li>Se formou em engenharia ou arquitetura e quer ter o próprio escritório</li>
+          <li>Já atende clientes, mas sem processo e sem previsibilidade</li>
+          <li>Trabalha em uma empresa e quer começar a empreender</li>
+          <li>Está disposto a aplicar, testar e ajustar na prática</li>
+        </ul>
+      </div>
+      <div class="no">
+        <h3>Não é para você que</h3>
+        <ul>
+          <li>Já tem um escritório grande, com processos rodando</li>
+          <li>Procura conteúdo técnico de projeto ou cálculo</li>
+          <li>Quer resultado sem aplicar nada</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 8. OFERTA -->
+<section class="s dark" id="oferta">
+  <div class="wrap">
+    <p class="kicker"><b>07</b> A oferta</p>
+    <h2 class="h2">Tudo o que você recebe <em>na primeira turma.</em></h2>
+    <div class="offer">
+      <div>
+        <p class="sub-h">O programa</p>
+        <div class="inc-list">
+          <div class="inc-row"><div><strong>MEP completo: 10 módulos</strong><p>Da base ao plano de implementação.</p></div><span></span></div>
+          <div class="inc-row"><div><strong>Planilha Financeira da A12</strong></div><span></span></div>
+          <div class="inc-row"><div><strong>CRM de Propostas da A12</strong></div><span></span></div>
+          <div class="inc-row"><div><strong>Estrutura de Pastas e Modelos de Documentos da A12</strong></div><span></span></div>
+          <div class="inc-row"><div><strong>Atualizações do método</strong><p>O MEP evolui junto com os processos da A12.</p></div><span></span></div>
+        </div>
+
+        <p class="sub-h">Bônus da turma de lançamento</p>
+        <div class="inc-list">
+          <div class="inc-row"><div><strong>Comunidade de Alunos do MEP</strong></div><span><s>R$ 197</s> <b>incluso</b></span></div>
+          <div class="inc-row"><div><strong>Modelos de Proposta e Contrato</strong></div><span><s>R$ 197</s> <b>incluso</b></span></div>
+          <div class="inc-row"><div><strong>Processos Operacionais da A12</strong></div><span><s>R$ 697</s> <b>incluso</b></span></div>
+          <div class="inc-row"><div><strong>Anos de aprendizado empreendendo, resumidos</strong><p>O que eu aprendi construindo a A12, para acelerar o seu escritório.</p></div><span><b>incluso</b></span></div>
+        </div>
+
+        <div class="access">
+          <p><b>Como funciona o acesso:</b> assim que a sua entrada é confirmada, você recebe acesso a todos os módulos, às ferramentas da A12 e aos materiais de apoio.</p>
+          <p><b>Por que lista de espera:</b> a primeira turma abre para quem está na lista, com a condição de lançamento.</p>
+        </div>
+      </div>
+
+      <div class="box form-wrap" id="inscricao">
+        <p class="old">Valor previsto: <s>R$ 497</s></p>
+        <p class="price">R$ 297<small>à vista</small></p>
+        <p class="cond">Condição da primeira turma, para quem entrar na lista de espera. Parcelamento disponível na abertura.</p>
         <form class="form" data-lista="mep">
-          <label>Seu nome<input name="nome" required minlength="2" maxlength="120" autocomplete="name" placeholder="Como você se chama?"></label>
-          <label>Seu melhor e-mail<input name="email" type="email" required maxlength="200" autocomplete="email" placeholder="voce@email.com"></label>
+          <label>Nome<input name="nome" required minlength="2" maxlength="120" autocomplete="name" placeholder="Como você se chama?"></label>
+          <label>E-mail<input name="email" type="email" required maxlength="200" autocomplete="email" placeholder="voce@email.com"></label>
           <label>WhatsApp<input name="whatsapp" type="tel" required maxlength="30" autocomplete="tel" placeholder="(11) 90000-0000"></label>
           <div class="row2">
             <label>Você é<select name="profissao" required><option value="">Selecione</option><option value="engenheiro">Engenheiro(a)</option><option value="arquiteto">Arquiteto(a)</option><option value="estudante">Estudante</option><option value="outro">Outro</option></select></label>
@@ -382,40 +455,45 @@
           </div>
           <div class="hp" aria-hidden="true"><input name="site" tabindex="-1" autocomplete="off"></div>
           <p class="err">Não consegui enviar agora. Confira os dados e tente de novo.</p>
-          <button class="btn btn-main" type="submit">Garantir minha vaga com condição especial →</button>
-          <p class="note">Sem spam. Você recebe o aviso da abertura em primeira mão.</p>
+          <button class="btn btn-main" type="submit">Entrar na lista de espera</button>
+          <p class="note">Entrar na lista não cobra nada agora.</p>
         </form>
-        <div class="form-ok"><strong>Vaga garantida! 🎉</strong><p>Você está na lista da primeira turma do MEP. Assim que abrir, eu te aviso com a condição especial.</p></div>
+        <div class="form-ok"><strong>Você está na lista.</strong><p>Quando a primeira turma abrir, você recebe o aviso com a condição de R$ 297.</p></div>
+        <p class="guar"><b>Garantia de 7 dias.</b> Se depois de acessar você sentir que o método não é para o momento do seu escritório, pede o reembolso dentro desse prazo.</p>
       </div>
     </div>
   </div>
 </section>
 
-<!-- FAQ -->
-<section class="block" id="faq" style="background:var(--cream-2)">
-  <div class="wrap">
-    <div class="head center">
-      <span class="eyebrow">Perguntas frequentes</span>
-      <h2 class="title">Ainda com <em>dúvidas?</em></h2>
+<!-- 9. FAQ -->
+<section class="s" id="faq">
+  <div class="wrap two">
+    <div>
+      <p class="kicker"><b>08</b> Dúvidas</p>
+      <h2 class="h2">Perguntas <em>frequentes.</em></h2>
     </div>
-    <div class="faq">
-      <details><summary>Por que entrar na lista de espera?</summary><p>Porque garante a condição especial de lançamento (R$ 297 em vez de R$ 497) e a sua vaga na primeira turma.</p></details>
-      <details><summary>Posso parcelar?</summary><p>Sim. As opções de parcelamento aparecem quando a turma abrir oficialmente. Entrar na lista não cobra nada agora.</p></details>
-      <details><summary>Preciso já ter um escritório aberto?</summary><p>Não. O MEP serve tanto para quem já tem um escritório e quer organizá-lo quanto para quem está estruturando os primeiros processos.</p></details>
-      <details><summary>Serve para engenheiros e para arquitetos?</summary><p>Sim. A prática vem de um escritório de engenharia, mas captação, posicionamento e organização são os mesmos para qualquer escritório de projetos.</p></details>
+    <div class="faq" style="margin-top:0">
+      <details><summary>Preciso já ter um escritório aberto?</summary><p>Não. O MEP serve para quem já tem um escritório e quer organizá-lo e para quem está estruturando os primeiros processos antes de abrir.</p></details>
+      <details><summary>Serve para quem está começando?</summary><p>Sim. Ele foi feito para quem está construindo o próprio caminho, não para escritórios grandes e consolidados.</p></details>
+      <details><summary>Preciso ter experiência como empresário?</summary><p>Não. O método começa pela base: mentalidade de dono, planejamento e estrutura, antes de chegar em vendas e operação.</p></details>
+      <details><summary>Serve para engenheiros e arquitetos?</summary><p>Sim. A prática vem de um escritório de engenharia, mas captação, precificação, propostas, finanças e processos funcionam igual em qualquer escritório de projetos.</p></details>
+      <details><summary>É um curso técnico?</summary><p>Não. O MEP não ensina projeto nem cálculo. Ele ensina a estruturar, vender e gerir o escritório.</p></details>
+      <details><summary>Vou aprender a captar clientes?</summary><p>Sim. Os módulos 6, 7 e 9 tratam de prospecção, abordagem, follow-up, propostas, fechamento e posicionamento.</p></details>
       <details><summary>Como funciona o acesso?</summary><p>Assim que a sua entrada é confirmada, você recebe acesso a todos os módulos, às ferramentas da A12 e aos materiais de apoio.</p></details>
-      <details><summary>Tem comunidade ou suporte?</summary><p>Sim. Você passa a fazer parte da comunidade de engenheiros e arquitetos que estão aplicando o método nos próprios escritórios.</p></details>
-      <details><summary>O conteúdo é atualizado?</summary><p>Sim. Como o MEP nasce da prática diária da A12, o método é atualizado conforme os processos evoluem.</p></details>
+      <details><summary>Posso parcelar?</summary><p>Sim. As opções de parcelamento aparecem quando a turma abrir. Entrar na lista não cobra nada agora.</p></details>
+      <details><summary>E se eu não gostar?</summary><p>Você tem 7 dias de garantia. Se sentir que o método não é para o seu momento, é só pedir o reembolso dentro desse prazo.</p></details>
     </div>
   </div>
 </section>
 
-<!-- FINAL -->
-<section class="block dark final">
-  <div class="wrap">
-    <h2 class="title">Pare de esperar a <em>próxima indicação.</em></h2>
-    <p class="sub">Construa o sistema que traz clientes até você, com processo, posicionamento e previsibilidade.</p>
-    <a class="btn btn-main" href="#lista">Entrar na lista de espera →</a>
+<!-- 10. FINAL -->
+<section class="s dark final">
+  <div class="wrap row">
+    <div>
+      <h2 class="h2">O próximo cliente não precisa depender <em>de sorte.</em></h2>
+      <p class="sub" style="margin-top:16px">Entre na lista e garanta a condição da primeira turma.</p>
+    </div>
+    <a class="btn btn-main" href="#inscricao">Entrar na lista de espera</a>
   </div>
 </section>
 
@@ -430,13 +508,13 @@
   </div>
 </footer>
 
-<div class="sticky-cta" id="sticky"><a class="btn btn-main" href="#lista">Entrar na lista de espera →</a></div>
+<div class="sticky-cta" id="sticky"><a class="btn btn-main" href="#inscricao">Entrar na lista de espera</a></div>
 
 <script src="/assets/form.js" defer></script>
 <script>
 (function(){
   var s=document.getElementById('sticky'), o=document.getElementById('oferta');
-  function upd(){ var r=o.getBoundingClientRect(); var inOffer = r.top < innerHeight && r.bottom > 0; s.classList.toggle('show', scrollY > 600 && !inOffer); }
+  function upd(){ var r=o.getBoundingClientRect(); var inOffer = r.top < innerHeight && r.bottom > 0; s.classList.toggle('show', scrollY > 700 && !inOffer); }
   addEventListener('scroll', upd, {passive:true}); upd();
 })();
 </script>
