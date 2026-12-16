@@ -1,7 +1,7 @@
 // Recebe as inscrições das listas de espera (MEP e Comunidade PP) e guarda cada uma
 // como um arquivo privado no Vercel Blob do site. Ninguém consegue ler pelo site:
 // só a página /api/inscritos, protegida por chave.
-import { put } from '@vercel/blob';
+import { put, get, del } from '@vercel/blob';
 
 const LISTAS = { mep: 'MEP', comunidade_pp: 'Comunidade PP' };
 const txt = (v, n) => String(v ?? '').trim().slice(0, n);
@@ -30,13 +30,32 @@ export async function POST(request) {
     momento: txt(d.momento, 120),
     origem: txt(d.origem, 200),
   };
+  await salvar(lead);
+  return json({ ok: true });
+}
+
+async function salvar(lead, pasta = 'leads') {
   const id = lead.data.replace(/[:.]/g, '-') + '-' + Math.random().toString(36).slice(2, 8);
-  await put(`leads/${id}.json`, JSON.stringify(lead), {
+  const caminho = `${pasta}/${id}.json`;
+  await put(caminho, JSON.stringify(lead), {
     access: 'private',
     contentType: 'application/json',
     addRandomSuffix: false,
   });
-  return json({ ok: true });
+  return caminho;
+}
+
+// Autoteste: /api/lead?teste=CHAVE grava, lê e apaga uma inscrição de teste (fora da lista real).
+export async function GET(request) {
+  const chave = process.env.INSCRITOS_CHAVE;
+  if (!chave || new URL(request.url).searchParams.get('teste') !== chave) {
+    return new Response(null, { status: 405 });
+  }
+  const caminho = await salvar({ data: new Date().toISOString(), lista: 'teste', nome: 'Teste' }, 'teste');
+  const lido = await get(caminho, { access: 'private' });
+  const ok = !!lido && JSON.parse(await new Response(lido.stream).text()).nome === 'Teste';
+  await del(caminho);
+  return json({ ok });
 }
 
 function json(obj, status = 200) {
