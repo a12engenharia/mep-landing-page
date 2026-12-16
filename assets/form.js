@@ -1,9 +1,6 @@
-// Envia os formulários de lista de espera (MEP e Comunidade PP) para a Planilha Google
-// "Lista de espera do site (MEP e Comunidade PP)", através de um Apps Script publicado como app da Web.
+// Envia os formulários de lista de espera (MEP e Comunidade PP) para /api/lead,
+// que guarda cada inscrição no armazenamento privado da Vercel do site.
 (function(){
-  // TODO: colar aqui a URL do app da Web do Apps Script (termina em /exec)
-  var SCRIPT_URL = '';
-
   function origem(){
     var p = new URLSearchParams(location.search);
     var u = ['utm_source','utm_medium','utm_campaign'].map(function(k){ return p.get(k); }).filter(Boolean).join(' / ');
@@ -16,22 +13,21 @@
     var err = form.querySelector('.err');
     form.addEventListener('submit', function(e){
       e.preventDefault();
-      if (form.querySelector('.hp input').value) return; // robô
       var f = new FormData(form);
       var body = {
         lista: form.getAttribute('data-lista'),
-        nome: (f.get('nome') || '').trim().slice(0,120),
-        email: (f.get('email') || '').trim().toLowerCase().slice(0,200),
-        whatsapp: (f.get('whatsapp') || '').replace(/\D/g, '').slice(0,15),
+        nome: (f.get('nome') || '').trim(),
+        email: (f.get('email') || '').trim(),
+        whatsapp: f.get('whatsapp') || '',
         profissao: f.get('profissao') || '',
         momento: f.get('momento') || '',
-        origem: origem()
+        origem: origem(),
+        site: f.get('site') || ''
       };
       btn.disabled = true; err.style.display = 'none';
-      if (!SCRIPT_URL){ err.style.display = 'block'; btn.disabled = false; return; }
-      // text/plain evita a checagem de CORS; o Apps Script lê o JSON do corpo.
-      fetch(SCRIPT_URL, { method:'POST', mode:'no-cors', headers:{ 'Content-Type':'text/plain;charset=utf-8' }, body: JSON.stringify(body) })
-        .then(function(){
+      fetch('/api/lead', { method:'POST', headers:{ 'Content-Type':'application/json' }, body: JSON.stringify(body) })
+        .then(function(r){
+          if (!r.ok) throw new Error(r.status);
           wrap.classList.add('done');
           if (window.fbq) try{ fbq('track','Lead'); }catch(_){}
         })
