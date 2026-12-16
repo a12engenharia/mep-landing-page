@@ -3,219 +3,376 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Eng. Guilherme Gouvêa | Cursos e ferramentas para engenheiros</title>
-<meta name="description" content="Engenheiro civil e fundador da A12 Engenharia. Cursos, guias, modelos e planilhas para engenheiros e arquitetos.">
+<title>Eng. Guilherme Gouvêa | Construa o seu projeto próprio na engenharia e na arquitetura</title>
+<meta name="description" content="A faculdade te formou para ser funcionário. Eu te mostro como construir o seu próprio caminho na engenharia e na arquitetura.">
 <link rel="canonical" href="https://guilhermegouvea.com.br/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://guilhermegouvea.com.br/">
 <meta property="og:title" content="Eng. Guilherme Gouvêa">
-<meta property="og:description" content="O que a faculdade não ensina ao engenheiro: cursos, guias e ferramentas criados dentro de um escritório real.">
-<meta property="og:image" content="https://guilhermegouvea.com.br/foto-guilherme-2.JPEG">
+<meta property="og:description" content="A faculdade te formou para ser funcionário. Eu te mostro como construir o seu próprio caminho.">
+<meta property="og:image" content="https://guilhermegouvea.com.br/img/hero.jpg">
 <meta property="og:locale" content="pt_BR">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#111111">
+<meta name="theme-color" content="#14110F">
 <link rel="icon" type="image/png" href="/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500..800;1,9..144,500..800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
   :root{
-    --paper:#F2EEE6;
-    --ink:#111111;
-    --ink-2:#4A4741;
-    --ink-3:#8C877D;
-    --line:#D6D0C3;
-    --hot:#FF4F1A;
-    --mono:'JetBrains Mono', ui-monospace, monospace;
-    --sans:'Archivo', -apple-system, sans-serif;
+    --night:#14110F;
+    --cream:#F6F1E8;
+    --cream-2:#ECE4D6;
+    --ink:#1A1714;
+    --ink-2:#5E574F;
+    --ink-3:#958C80;
+    --orange:#FF6A2B;
+    --orange-2:#FF8A57;
+    --green:#1FAF6B;
+    --serif:'Fraunces', Georgia, serif;
+    --sans:'Manrope', -apple-system, sans-serif;
+    --r-xl:28px; --r-lg:20px; --r-md:14px;
   }
   *{box-sizing:border-box;}
   html{-webkit-text-size-adjust:100%; scroll-behavior:smooth;}
-  body{
-    margin:0; background:var(--paper); color:var(--ink);
-    font-family:var(--sans); -webkit-font-smoothing:antialiased; line-height:1.5;
-  }
+  body{ margin:0; font-family:var(--sans); color:var(--ink); -webkit-font-smoothing:antialiased; line-height:1.5; background:var(--night); }
+  @media(min-width:560px){ body{ background:radial-gradient(1200px 600px at 50% -10%, #3A2A20 0%, var(--night) 60%); } }
   a{ color:inherit; text-decoration:none; }
   p,h1,h2,h3{ margin:0; }
-  .wrap{ max-width:640px; margin:0 auto; padding:0 20px; }
-  .mono{ font-family:var(--mono); font-size:11.5px; letter-spacing:0.06em; text-transform:uppercase; }
-
-  /* TOPO */
-  .top{ display:flex; align-items:center; justify-content:space-between; padding:18px 0; border-bottom:1.5px solid var(--ink); }
-  .mark{ display:flex; align-items:center; gap:10px; font-weight:800; font-size:15px; }
-  .mark i{ display:grid; place-items:center; width:30px; height:30px; background:var(--ink); color:var(--paper); font-style:normal; font-size:12px; font-weight:800; }
-  .top .mono{ color:var(--ink-2); }
+  button{ font:inherit; cursor:pointer; }
+  .app{ max-width:480px; margin:0 auto; background:var(--cream); min-height:100vh; overflow:hidden; }
+  @media(min-width:560px){ .app{ margin:28px auto; border-radius:var(--r-xl); box-shadow:0 40px 80px -30px rgba(0,0,0,0.7); } }
 
   /* HERO */
-  .hero{ padding:34px 0 40px; }
-  .portrait{ position:relative; margin:0 10px 0 0; }
-  .portrait img{ display:block; width:100%; height:auto; aspect-ratio:5/4; object-fit:cover; object-position:center 18%; border:1.5px solid var(--ink); }
-  .portrait::after{ content:""; position:absolute; inset:10px -10px -10px 10px; border:1.5px solid var(--hot); z-index:-1; }
-  .portrait figcaption{
-    position:absolute; left:-1px; bottom:-1px; background:var(--ink); color:var(--paper);
-    padding:9px 13px; font-family:var(--mono); font-size:11px; letter-spacing:0.06em; text-transform:uppercase; line-height:1.6;
-  }
-  .portrait figcaption b{ color:var(--hot); font-weight:600; }
-  .hero .kicker{ margin-top:34px; color:var(--hot); font-weight:600; }
-  .hero h1{
-    margin-top:10px; font-weight:900; font-stretch:75%; text-transform:uppercase;
-    font-size:clamp(46px, 13vw, 76px); line-height:0.9; letter-spacing:-0.01em;
-  }
-  .hero h1 em{ font-style:normal; color:var(--hot); }
+  .hero{ position:relative; min-height:660px; display:flex; flex-direction:column; justify-content:space-between; color:#fff; padding:32px 22px 26px; isolation:isolate; }
+  .hero > img{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:center 22%; z-index:-2; }
+  .hero::before{ content:""; position:absolute; inset:0; z-index:-1;
+    background:linear-gradient(180deg, rgba(20,17,15,0.85) 0%, rgba(20,17,15,0.35) 30%, rgba(20,17,15,0) 46%, rgba(20,17,15,0.85) 74%, var(--night) 100%); }
+  .hero h1{ font-family:var(--serif); font-weight:600; font-size:29px; line-height:1.13; letter-spacing:-0.01em; text-align:center; }
+  .hero h1 em{ font-style:italic; color:var(--orange-2); }
+  .hero-bottom{ display:grid; gap:10px; }
+  .who{ text-align:center; margin-bottom:6px; }
+  .who p{ font-size:15px; color:rgba(255,255,255,0.85); max-width:34ch; margin:0 auto 12px; }
+  .who strong{ display:block; font-family:var(--serif); font-size:19px; font-weight:600; }
+  .who span{ font-size:12.5px; color:rgba(255,255,255,0.65); }
+  .btn{ display:flex; align-items:center; justify-content:center; gap:8px; padding:16px 20px; border-radius:999px; font-weight:700; font-size:15px; border:0; transition:transform .15s, background .15s; }
+  .btn:active{ transform:scale(0.98); }
+  .btn-main{ background:var(--orange); color:#fff; box-shadow:0 10px 24px -10px rgba(255,106,43,0.8); }
+  .btn-main:hover{ background:#FF5A14; }
+  .btn-glass{ background:rgba(255,255,255,0.12); color:#fff; border:1px solid rgba(255,255,255,0.25); backdrop-filter:blur(8px); -webkit-backdrop-filter:blur(8px); }
+  .btn-glass b{ color:var(--orange-2); }
 
-  /* HISTÓRIA */
-  .story{ border-top:1.5px solid var(--ink); padding:22px 0 8px; }
-  .story p{ font-size:16.5px; color:var(--ink-2); }
-  .story p + p{ margin-top:12px; }
-  .story b{ color:var(--ink); }
-  .stats{ display:grid; grid-template-columns:repeat(3,1fr); margin-top:26px; border-top:1px solid var(--line); border-bottom:1px solid var(--line); }
-  .stats div{ padding:14px 0; }
-  .stats div + div{ border-left:1px solid var(--line); padding-left:14px; }
-  .stats strong{ display:block; font-weight:900; font-stretch:75%; font-size:34px; line-height:1; }
-  .stats strong span{ color:var(--hot); }
-  .stats .mono{ color:var(--ink-3); font-size:10px; }
+  /* CHAT */
+  .chat-wrap{ background:var(--night); padding:0 16px 30px; }
+  .chat{ background:var(--cream); border-radius:var(--r-lg); overflow:hidden; scroll-margin-top:16px; }
+  .chat-head{ display:flex; align-items:center; gap:10px; padding:14px 16px; border-bottom:1px solid var(--cream-2); }
+  .chat-head img{ width:38px; height:38px; border-radius:50%; object-fit:cover; }
+  .chat-head strong{ display:block; font-size:14.5px; }
+  .chat-head small{ font-size:12px; color:var(--green); font-weight:600; }
+  .chat-body{ padding:16px; display:flex; flex-direction:column; gap:10px; min-height:250px; background:radial-gradient(circle at 1px 1px, rgba(26,23,20,0.06) 1px, transparent 0) 0 0/14px 14px; }
+  .msg{ max-width:88%; padding:11px 14px; border-radius:16px; font-size:14.5px; line-height:1.45; animation:pop .25s ease both; }
+  .msg.bot{ background:#fff; border-top-left-radius:4px; box-shadow:0 1px 2px rgba(0,0,0,0.06); }
+  .msg.me{ align-self:flex-end; background:var(--ink); color:#fff; border-top-right-radius:4px; }
+  .opts{ display:grid; gap:8px; animation:pop .25s ease both; }
+  .opt{ text-align:left; background:#fff; border:1.5px solid var(--cream-2); border-radius:var(--r-md); padding:12px 14px; font-weight:600; font-size:14px; color:var(--ink); transition:border-color .15s, background .15s; }
+  .opt:hover{ border-color:var(--orange); background:#FFF7F2; }
+  .rec{ display:grid; grid-template-columns:60px 1fr; gap:12px; align-items:center; background:#fff; border:1.5px solid var(--orange); border-radius:var(--r-md); padding:9px; animation:pop .25s ease both; }
+  .rec img{ width:60px; height:60px; border-radius:10px; object-fit:cover; }
+  .rec strong{ display:block; font-size:14.5px; line-height:1.3; }
+  .rec span{ display:inline-block; margin-top:5px; font-size:13px; font-weight:800; color:var(--orange); }
+  .restart{ align-self:center; background:none; border:0; color:var(--ink-3); font-size:13px; font-weight:600; text-decoration:underline; padding:4px; }
+  .typing{ display:inline-flex; gap:4px; padding:14px; }
+  .typing i{ width:6px; height:6px; border-radius:50%; background:var(--ink-3); animation:blink 1s infinite; }
+  .typing i:nth-child(2){ animation-delay:.15s; } .typing i:nth-child(3){ animation-delay:.3s; }
+  @keyframes pop{ from{ opacity:0; transform:translateY(6px); } to{ opacity:1; transform:none; } }
+  @keyframes blink{ 0%,100%{ opacity:.25; } 50%{ opacity:1; } }
+
+  /* FAIXA */
+  .ticker{ background:var(--orange); color:var(--night); transform:rotate(-2deg); margin:26px -10px 8px; overflow:hidden; white-space:nowrap; padding:11px 0; }
+  .ticker-track{ display:inline-flex; gap:24px; animation:scroll 28s linear infinite; font-family:var(--serif); font-style:italic; font-weight:600; font-size:19px; }
+  .ticker-track span::after{ content:"✦"; font-style:normal; font-size:12px; margin-left:24px; vertical-align:middle; }
+  @keyframes scroll{ to{ transform:translateX(-50%); } }
+
+  /* SEÇÕES */
+  .section{ padding:34px 20px; }
+  .section + .section{ padding-top:10px; }
+  .title{ font-family:var(--serif); font-weight:700; font-size:30px; line-height:1.1; letter-spacing:-0.01em; }
+  .title em{ font-style:italic; color:var(--orange); font-weight:600; }
+  .sub{ margin-top:6px; color:var(--ink-2); font-size:15px; }
 
   /* PRODUTOS */
-  .products{ background:var(--ink); color:var(--paper); margin-top:44px; padding:40px 0 48px; }
-  .products-head{ display:flex; align-items:baseline; justify-content:space-between; margin-bottom:22px; }
-  .products-head h2{ font-weight:900; font-stretch:75%; text-transform:uppercase; font-size:44px; line-height:1; }
-  .products-head .mono{ color:#8C877D; }
+  .feature{ position:relative; display:block; margin-top:20px; border-radius:var(--r-lg); overflow:hidden; color:#fff; isolation:isolate; }
+  .feature img{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:center 35%; z-index:-2; }
+  .feature::before{ content:""; position:absolute; inset:0; z-index:-1; background:linear-gradient(90deg, rgba(20,17,15,0.94) 0%, rgba(20,17,15,0.7) 58%, rgba(20,17,15,0.15) 100%); }
+  .feature-in{ padding:22px 20px; display:flex; flex-direction:column; gap:8px; min-height:220px; justify-content:flex-end; max-width:80%; }
+  .pill{ align-self:flex-start; font-size:11px; font-weight:800; letter-spacing:0.05em; text-transform:uppercase; background:var(--orange); color:#fff; padding:5px 10px; border-radius:999px; }
+  .feature h3{ font-family:var(--serif); font-weight:700; font-size:25px; line-height:1.1; }
+  .feature .go{ font-weight:700; font-size:14px; color:var(--orange-2); }
+  .feature:hover .go{ text-decoration:underline; }
 
-  .list{ list-style:none; margin:0; padding:0; display:grid; gap:10px; }
-  .item{
-    display:grid; grid-template-columns:76px 1fr 28px; align-items:center; gap:16px;
-    padding:10px 14px 10px 10px; background:#1B1B1B; border:1px solid #2C2C2C;
-    transition:transform .15s ease, border-color .15s ease, background .15s ease;
-  }
-  .item img{ width:76px; height:76px; object-fit:cover; display:block; }
-  .item h3{ font-size:17px; font-weight:700; letter-spacing:-0.01em; line-height:1.25; }
-  .item .arrow{ font-size:22px; color:var(--hot); text-align:right; transition:transform .15s; }
-  a.item:hover{ border-color:var(--hot); background:#222; transform:translateX(4px); }
-  a.item:hover .arrow{ transform:translateX(3px); }
+  .label{ margin:24px 2px 0; font-size:12px; font-weight:800; color:var(--ink-3); text-transform:uppercase; letter-spacing:0.08em; }
+  .list{ list-style:none; padding:0; margin:12px 0 0; display:grid; gap:10px; }
+  .item{ position:relative; display:grid; grid-template-columns:68px 1fr 34px; gap:14px; align-items:center; background:#fff; border-radius:var(--r-md); padding:9px 12px 9px 9px; box-shadow:0 1px 2px rgba(0,0,0,0.05); border:1.5px solid transparent; transition:border-color .15s, transform .15s; }
+  .item img{ width:68px; height:68px; border-radius:10px; object-fit:cover; display:block; }
+  .item h3{ font-size:15.5px; font-weight:700; line-height:1.3; letter-spacing:-0.01em; }
+  .item .tag{ display:inline-block; margin-bottom:4px; font-size:10.5px; font-weight:800; letter-spacing:0.05em; text-transform:uppercase; color:var(--orange); }
+  .item .arr{ width:34px; height:34px; border-radius:50%; display:grid; place-items:center; background:var(--ink); color:#fff; font-size:15px; transition:background .15s; }
+  a.item:hover{ border-color:var(--orange); transform:translateY(-1px); }
+  a.item:hover .arr{ background:var(--orange); }
+  .item.top{ border-color:var(--orange); }
+  .item.soon{ background:transparent; border:1.5px dashed #D4CABB; box-shadow:none; }
+  .item.soon .ph{ width:68px; height:68px; border-radius:10px; background:var(--cream-2); display:grid; place-items:center; font-size:10.5px; font-weight:800; color:var(--ink-3); text-transform:uppercase; letter-spacing:0.05em; text-align:center; line-height:1.3; }
+  .item.soon h3{ color:var(--ink-2); }
+  .item.soon .arr{ background:transparent; color:var(--ink-3); border:1.5px dashed #D4CABB; font-size:11px; }
 
-  /* destaque */
-  .item.featured{
-    grid-template-columns:96px 1fr 28px; background:var(--hot); border-color:var(--hot); color:var(--ink);
-    padding:12px 16px 12px 12px; margin-bottom:8px;
-  }
-  .item.featured img{ width:96px; height:96px; }
-  .item.featured h3{ font-size:20px; font-weight:800; }
-  .item.featured .tag{ display:inline-block; margin-bottom:6px; background:var(--ink); color:var(--paper); padding:3px 8px; }
-  .item.featured .arrow{ color:var(--ink); }
-  a.item.featured:hover{ background:#FF6433; border-color:var(--ink); }
+  /* HISTÓRIA */
+  .photo{ margin:18px 0 0; border-radius:var(--r-lg); overflow:hidden; position:relative; }
+  .photo img{ display:block; width:100%; height:auto; aspect-ratio:4/3; object-fit:cover; }
+  .photo figcaption{ position:absolute; left:12px; bottom:12px; background:rgba(20,17,15,0.78); color:#fff; font-size:12px; font-weight:700; padding:6px 10px; border-radius:999px; backdrop-filter:blur(6px); }
+  .text{ margin-top:16px; }
+  .text p{ font-size:15.5px; color:var(--ink-2); }
+  .text p + p{ margin-top:12px; }
+  .text b{ color:var(--ink); }
+  .nums{ display:grid; grid-template-columns:repeat(2,1fr); gap:8px; margin-top:18px; }
+  .nums div{ background:#fff; border-radius:var(--r-md); padding:14px; }
+  .nums strong{ display:block; font-family:var(--serif); font-size:28px; font-weight:700; line-height:1.05; color:var(--ink); }
+  .nums strong span{ color:var(--orange); }
+  .nums small{ font-size:12.5px; color:var(--ink-2); line-height:1.35; display:block; margin-top:2px; }
 
-  /* em breve */
-  .item.soon{ background:transparent; border-style:dashed; }
-  .item.soon .ph{
-    width:76px; height:76px; display:grid; place-items:center; text-align:center;
-    background:repeating-linear-gradient(135deg, #1B1B1B 0 8px, #232323 8px 16px);
-    color:#8C877D; font-family:var(--mono); font-size:9.5px; letter-spacing:0.06em; text-transform:uppercase;
-  }
-  .item.soon h3{ color:#A8A39A; }
-  .item.soon .arrow{ color:#4A4741; }
+  /* DÁ SIM */
+  .life{ display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:18px; }
+  .life img{ width:100%; height:240px; object-fit:cover; border-radius:var(--r-md); display:block; }
+  .life img:first-child{ object-position:center 30%; }
 
-  .group-label{ color:#8C877D; margin:26px 0 10px; }
+  /* COMUNIDADE */
+  .pp{ background:var(--night); color:#fff; border-radius:var(--r-lg); padding:26px 22px; margin-top:4px; position:relative; overflow:hidden; }
+  .pp::after{ content:"PP"; position:absolute; right:-14px; bottom:-46px; font-family:var(--serif); font-weight:800; font-style:italic; font-size:170px; line-height:1; color:rgba(255,106,43,0.14); pointer-events:none; }
+  .pp .pill{ display:inline-block; }
+  .pp h2{ margin-top:12px; font-family:var(--serif); font-weight:700; font-size:28px; line-height:1.1; }
+  .pp h2 em{ font-style:italic; color:var(--orange-2); }
+  .pp p{ margin-top:10px; font-size:15px; color:rgba(255,255,255,0.75); position:relative; z-index:1; }
+  .pp ul{ margin:14px 0 0; padding:0; list-style:none; display:grid; gap:6px; position:relative; z-index:1; }
+  .pp li{ font-size:14.5px; color:rgba(255,255,255,0.9); padding-left:22px; position:relative; }
+  .pp li::before{ content:""; position:absolute; left:2px; top:8px; width:9px; height:9px; border-radius:50%; background:var(--orange); }
+  .pp .btn{ margin-top:20px; position:relative; z-index:1; }
+  .pp small{ display:block; margin-top:10px; text-align:center; font-size:12px; color:rgba(255,255,255,0.5); position:relative; z-index:1; }
 
-  @media(min-width:640px){
-    .item h3{ font-size:18px; }
-    .item.featured h3{ font-size:22px; }
-  }
+  /* AJUDA */
+  .help{ margin-top:18px; background:#fff; border-radius:var(--r-lg); overflow:hidden; box-shadow:0 1px 2px rgba(0,0,0,0.05); }
+  .help-head{ background:var(--ink); color:#fff; padding:12px 16px; display:flex; align-items:center; gap:10px; }
+  .help-head img{ width:34px; height:34px; border-radius:50%; object-fit:cover; }
+  .help-head strong{ display:block; font-size:14px; }
+  .help-head small{ font-size:12px; color:rgba(255,255,255,0.65); }
+  .help-body{ padding:16px; display:flex; flex-direction:column; gap:8px; background:radial-gradient(circle at 1px 1px, rgba(26,23,20,0.06) 1px, transparent 0) 0 0/14px 14px; }
+  .help-body .msg{ animation:none; }
+  .help-body .msg.me{ background:#DCF5E7; color:var(--ink); }
+  .help-cta{ display:flex; justify-content:space-between; align-items:center; padding:12px 12px 12px 16px; border-top:1px solid var(--cream-2); font-weight:700; font-size:14.5px; }
+  .help-cta span:last-child{ width:38px; height:38px; border-radius:50%; background:var(--green); color:#fff; display:grid; place-items:center; }
 
-  /* RODAPÉ */
-  footer{ padding:36px 0 40px; }
-  .links{ display:flex; flex-wrap:wrap; gap:10px; }
-  .btn{ display:inline-flex; align-items:center; padding:13px 18px; font-weight:700; font-size:14.5px; border:1.5px solid var(--ink); transition:background .15s, color .15s; }
-  .btn-solid{ background:var(--ink); color:var(--paper); }
-  .btn-solid:hover{ background:var(--hot); border-color:var(--hot); }
-  .btn-ghost:hover{ background:var(--ink); color:var(--paper); }
-  .legal{ margin-top:28px; padding-top:14px; border-top:1.5px solid var(--ink); display:flex; justify-content:space-between; color:var(--ink-3); flex-wrap:wrap; gap:8px; }
+  footer{ background:var(--night); color:#fff; text-align:center; padding:34px 20px 38px; margin-top:34px; }
+  footer strong{ font-family:var(--serif); font-size:22px; font-weight:600; }
+  footer p{ margin-top:4px; font-size:13.5px; color:rgba(255,255,255,0.6); }
+  footer a.ig{ display:inline-block; margin-top:12px; color:var(--orange-2); font-weight:700; font-size:14px; }
+  footer small{ display:block; margin-top:16px; font-size:12px; color:rgba(255,255,255,0.35); }
 
-  a:focus-visible{ outline:2px solid var(--hot); outline-offset:3px; }
-  @media (prefers-reduced-motion: reduce){ *{ transition:none !important; } html{scroll-behavior:auto;} }
+  a:focus-visible, button:focus-visible{ outline:2px solid var(--orange); outline-offset:3px; }
+  @media (prefers-reduced-motion: reduce){ *{ animation:none !important; transition:none !important; } html{ scroll-behavior:auto; } }
 </style>
 </head>
 <body>
+<div class="app">
 
-<div class="wrap">
-  <nav class="top">
-    <a class="mark" href="/"><i>GG</i>Guilherme Gouvêa</a>
-    <a class="mono" href="#produtos">Produtos ↓</a>
-  </nav>
-
+  <!-- 1. HERO -->
   <header class="hero">
-    <figure class="portrait">
-      <img src="/foto-guilherme-2.JPEG" alt="Eng. Guilherme Gouvêa" width="1023" height="1364">
-      <figcaption>Eng. Guilherme Gouvêa<br><b>Fundador · A12 Engenharia</b></figcaption>
-    </figure>
-    <p class="mono kicker">// Engenheiro civil e empreendedor</p>
-    <h1>O que a faculdade <em>não ensina</em> ao engenheiro.</h1>
+    <img src="/img/hero.jpg" alt="Eng. Guilherme Gouvêa" width="1023" height="1364">
+    <h1>A faculdade te formou para ser funcionário. Eu te mostro como construir o seu <em>próprio caminho.</em></h1>
+    <div class="hero-bottom">
+      <div class="who">
+        <p>Engenharia e arquitetura dão futuro, sim. Só ninguém te entregou o mapa.</p>
+        <strong>Eng. Guilherme Gouvêa</strong>
+        <span>Engenheiro civil · Fundador da A12 Engenharia</span>
+      </div>
+      <a class="btn btn-main" href="#conversa">Descobrir por onde começar →</a>
+      <a class="btn btn-glass" href="#produtos">Já sei o que quero: <b>ver materiais</b></a>
+    </div>
   </header>
 
-  <section class="story" aria-label="Minha história">
-    <p>A faculdade me ensinou a projetar. <b>Ninguém me ensinou a ter um escritório.</b> Nos primeiros anos da A12 era um mês cheio de projetos e o seguinte vazio, dependendo de indicação e montando cada documento do zero.</p>
-    <p>Fui criando na prática os processos, modelos e planilhas que faltavam. <b>Tudo o que funcionou lá virou material para você usar no seu escritório.</b></p>
-    <div class="stats">
-      <div><strong>20<span>+</span></strong><span class="mono">Cidades</span></div>
-      <div><strong>7</strong><span class="mono">Estados</span></div>
-      <div><strong>A12</strong><span class="mono">Escritório real</span></div>
+  <!-- 2. CONVERSA -->
+  <div class="chat-wrap">
+    <section class="chat" id="conversa" aria-label="Descubra por onde começar">
+      <div class="chat-head">
+        <img src="/img/avatar.jpg" alt="">
+        <div><strong>Guilherme Gouvêa</strong><small>● responde aqui em segundos</small></div>
+      </div>
+      <div class="chat-body" id="chat" aria-live="polite"></div>
+    </section>
+
+    <div class="ticker" aria-hidden="true">
+      <div class="ticker-track">
+        <span>Projeto próprio</span><span>Gestão</span><span>Captação de clientes</span><span>Processos</span><span>Documentação</span><span>Precificação</span>
+        <span>Projeto próprio</span><span>Gestão</span><span>Captação de clientes</span><span>Processos</span><span>Documentação</span><span>Precificação</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3. PRODUTOS -->
+  <section class="section" id="produtos">
+    <h2 class="title">Ou escolha <em>direto</em></h2>
+    <p class="sub">Ferramentas que eu uso no meu escritório. Toque e vá direto para a compra.</p>
+
+    <a class="feature" href="/mep">
+      <img src="/img/obra-2.jpg" alt="" loading="lazy">
+      <div class="feature-in">
+        <span class="pill">Destaque · Lista de espera</span>
+        <h3>MEP — Método Escritório Próspero</h3>
+        <span class="go">Quero entrar primeiro →</span>
+      </div>
+    </a>
+
+    <ul class="list" style="margin-top:12px">
+      <li><a class="item top" href="https://pay.hotmart.com/H97731889L" target="_blank" rel="noopener">
+        <img src="/img/planilha-gestao.jpg" alt="" loading="lazy"><div><span class="tag">Mais vendido</span><h3>Planilha de Gestão para Escritórios de Engenharia e Arquitetura</h3></div><span class="arr">→</span></a></li>
+      <li><a class="item" href="https://pay.hotmart.com/W106656998D" target="_blank" rel="noopener">
+        <img src="/img/memorial-reforma.jpg" alt="" loading="lazy"><h3>Memorial Descritivo para Reforma</h3><span class="arr">→</span></a></li>
+      <li><a class="item" href="https://pay.hotmart.com/W70855743J" target="_blank" rel="noopener">
+        <img src="/img/curso-avcb.jpg" alt="" loading="lazy"><h3>Curso AVCB — Projeto Técnico Simplificado</h3><span class="arr">→</span></a></li>
+      <li><a class="item" href="https://pay.hotmart.com/M19496281W" target="_blank" rel="noopener">
+        <img src="/img/guia-avcb.jpg" alt="" loading="lazy"><h3>Guia para Emissão de AVCB e CLCB</h3><span class="arr">→</span></a></li>
+    </ul>
+
+    <p class="label">Em breve</p>
+    <ul class="list">
+      <li><div class="item soon"><span class="ph">Em<br>breve</span><h3>Kit de Documentos para Profissionais da Engenharia</h3><span class="arr">…</span></div></li>
+      <li><div class="item soon"><span class="ph">Em<br>breve</span><h3>Viver de Usucapião — Para Engenheiros</h3><span class="arr">…</span></div></li>
+      <li><div class="item soon"><span class="ph">Em<br>breve</span><h3>Revit para Engenheiros</h3><span class="arr">…</span></div></li>
+    </ul>
+  </section>
+
+  <!-- 4. HISTÓRIA / AUTORIDADE -->
+  <section class="section">
+    <h2 class="title">Eu aprendi <em>jogando o jogo.</em></h2>
+    <figure class="photo">
+      <img src="/img/obra.jpg" alt="Guilherme em obra, de capacete, conferindo o projeto" loading="lazy">
+      <figcaption>Na obra, conferindo o projeto</figcaption>
+    </figure>
+    <div class="text">
+      <p>Empreendo desde 2020. No começo, achei que precisava fazer de tudo: reforma, obra, interiores, AVCB, usucapião. <b>Nada disso veio pronto da faculdade.</b> Aprendi fazendo, errando e ajustando.</p>
+      <p>A faculdade me deu a base técnica. Mas ninguém me ensinou a <b>precificar, captar cliente, organizar processos e montar um escritório.</b> Aqui eu te entrego esse atalho.</p>
+    </div>
+    <div class="nums">
+      <div><strong><span>+</span>200</strong><small>AVCBs emitidos</small></div>
+      <div><strong><span>+</span>20</strong><small>projetos de instalações</small></div>
+      <div><strong>9</strong><small>estados atendidos</small></div>
+      <div><strong><span>+</span>20</strong><small>cidades</small></div>
     </div>
   </section>
+
+  <!-- 5. DÁ SIM -->
+  <section class="section">
+    <h2 class="title">E dá para viver bem disso? <em>Dá sim.</em></h2>
+    <div class="life">
+      <img src="/img/rotina.jpg" alt="Guilherme correndo uma prova de rua" loading="lazy">
+      <img src="/img/estudando.jpg" alt="Guilherme estudando em sala de aula" loading="lazy">
+    </div>
+    <div class="text">
+      <p>Eu construo a A12 Engenharia em público: obra, escritório, treino e rotina. <b>Para você ver, todo dia, que é possível ter um projeto próprio e uma vida boa com a sua profissão.</b></p>
+    </div>
+  </section>
+
+  <!-- 6. COMUNIDADE PP -->
+  <section class="section">
+    <div class="pp">
+      <span class="pill">Gratuito · Lista de espera</span>
+      <h2>Comunidade PP<br><em>Projeto Próprio</em></h2>
+      <p>Estou criando a maior comunidade de engenheiros e arquitetos empreendedores do Brasil. Um lugar para quem decidiu construir o próprio caminho e não quer fazer isso sozinho.</p>
+      <ul>
+        <li>Gestão, processos e documentação</li>
+        <li>Captação de clientes e precificação</li>
+        <li>Postura, profissionalismo e novas frentes de trabalho</li>
+      </ul>
+      <!-- TODO: trocar pelo link do formulário/grupo da lista de espera da Comunidade PP -->
+      <a class="btn btn-main" href="https://ig.me/m/eng.guilhermegouvea" target="_blank" rel="noopener">Quero entrar na lista de espera →</a>
+      <small>Me chama no direct com a palavra "PP".</small>
+    </div>
+  </section>
+
+  <!-- 7. AJUDA -->
+  <section class="section">
+    <h2 class="title">Precisa de <em>ajuda?</em></h2>
+    <div class="help">
+      <div class="help-head">
+        <img src="/img/avatar.jpg" alt="">
+        <div><strong>Dúvidas e suporte</strong><small>Direct do Instagram</small></div>
+      </div>
+      <div class="help-body">
+        <div class="msg me">Comprei e não encontrei o meu acesso 😕</div>
+        <div class="msg bot">Me manda o e-mail que você usou na compra que a gente resolve rapidinho.</div>
+      </div>
+      <!-- TODO: trocar pelo WhatsApp (https://wa.me/55DDDNUMERO) quando houver número -->
+      <a class="help-cta" href="https://ig.me/m/eng.guilhermegouvea" target="_blank" rel="noopener"><span>Falar comigo agora</span><span>→</span></a>
+    </div>
+  </section>
+
+  <footer>
+    <strong>Guilherme Gouvêa</strong>
+    <p>Construindo o próprio caminho na engenharia.</p>
+    <a class="ig" href="https://www.instagram.com/eng.guilhermegouvea/" target="_blank" rel="noopener">@eng.guilhermegouvea</a>
+    <small>© A12 Engenharia · <a href="/recomenda">O que eu uso</a></small>
+  </footer>
 </div>
 
-<section class="products" id="produtos">
-  <div class="wrap">
-    <div class="products-head"><h2>Produtos</h2><span class="mono">Toque para comprar</span></div>
-
-    <ul class="list">
-      <li><a class="item featured" href="/mep">
-        <img src="/img/mep.jpg" alt="" width="96" height="96">
-        <div><span class="tag mono">Destaque</span><h3>MEP — Método Escritório Próspero</h3></div>
-        <span class="arrow">→</span>
-      </a></li>
-    </ul>
-
-    <p class="group-label mono">Disponíveis agora</p>
-    <ul class="list">
-      <li><a class="item" href="https://pay.hotmart.com/W70855743J" target="_blank" rel="noopener">
-        <img src="/img/curso-avcb.jpg" alt="" width="76" height="76" loading="lazy">
-        <h3>Curso AVCB — Projeto Técnico Simplificado</h3>
-        <span class="arrow">→</span>
-      </a></li>
-      <li><a class="item" href="https://pay.hotmart.com/M19496281W" target="_blank" rel="noopener">
-        <img src="/img/guia-avcb.jpg" alt="" width="76" height="76" loading="lazy">
-        <h3>Guia para Emissão de AVCB e CLCB</h3>
-        <span class="arrow">→</span>
-      </a></li>
-      <li><a class="item" href="https://pay.hotmart.com/W106656998D" target="_blank" rel="noopener">
-        <img src="/img/memorial-reforma.jpg" alt="" width="76" height="76" loading="lazy">
-        <h3>Memorial Descritivo para Reforma</h3>
-        <span class="arrow">→</span>
-      </a></li>
-      <li><a class="item" href="https://pay.hotmart.com/H97731889L" target="_blank" rel="noopener">
-        <img src="/img/planilha-gestao.jpg" alt="" width="76" height="76" loading="lazy">
-        <h3>Planilha de Gestão para Escritórios de Engenharia</h3>
-        <span class="arrow">→</span>
-      </a></li>
-    </ul>
-
-    <p class="group-label mono">Em breve</p>
-    <ul class="list">
-      <li><div class="item soon"><span class="ph">Em<br>breve</span><h3>Revit para Engenheiros</h3><span class="arrow">·</span></div></li>
-      <li><div class="item soon"><span class="ph">Em<br>breve</span><h3>Viver de Usucapião — Para Engenheiros</h3><span class="arrow">·</span></div></li>
-      <li><div class="item soon"><span class="ph">Em<br>breve</span><h3>Kit de Documentos para Profissionais da Engenharia</h3><span class="arrow">·</span></div></li>
-    </ul>
-  </div>
-</section>
-
-<footer>
-  <div class="wrap">
-    <div class="links">
-      <a class="btn btn-solid" href="https://www.instagram.com/eng.guilhermegouvea/" target="_blank" rel="noopener">Instagram @eng.guilhermegouvea</a>
-      <a class="btn btn-ghost" href="/recomenda">O que eu uso</a>
-    </div>
-    <div class="legal mono"><span>© A12 Engenharia</span><span>guilhermegouvea.com.br</span></div>
-  </div>
-</footer>
-
+<script>
+(function(){
+  var P = {
+    mep:      { t:'MEP — Método Escritório Próspero', img:'/img/mep.jpg', url:'/mep', cta:'Entrar na lista de espera →', ext:false },
+    planilha: { t:'Planilha de Gestão para Escritórios de Engenharia e Arquitetura', img:'/img/planilha-gestao.jpg', url:'https://pay.hotmart.com/H97731889L', cta:'Quero a planilha →', ext:true },
+    memorial: { t:'Memorial Descritivo para Reforma', img:'/img/memorial-reforma.jpg', url:'https://pay.hotmart.com/W106656998D', cta:'Quero o modelo →', ext:true },
+    curso:    { t:'Curso AVCB — Projeto Técnico Simplificado', img:'/img/curso-avcb.jpg', url:'https://pay.hotmart.com/W70855743J', cta:'Quero o curso →', ext:true },
+    guia:     { t:'Guia para Emissão de AVCB e CLCB', img:'/img/guia-avcb.jpg', url:'https://pay.hotmart.com/M19496281W', cta:'Quero o guia →', ext:true }
+  };
+  var FLOW = [
+    { label:'Me formei e não sei por onde começar', say:'Eu também já estive aí. O primeiro passo é ter o controle do seu dinheiro e dos seus clientes desde o dia 1. Comece pela planilha que eu uso na A12. E entra na lista do MEP, que é o caminho completo.', recs:['planilha','mep'] },
+    { label:'Quero ter o meu escritório, mas tenho medo de não ter cliente', say:'Esse medo some quando você tem processo. No MEP eu te mostro como captar cliente de forma ativa, sem depender de indicação.', recs:['mep'] },
+    { label:'Quero uma nova fonte de renda com AVCB', say:'Já emiti mais de 200 AVCBs. Se você quer aprender o projeto do começo ao fim, vai de curso. Se quer um passo a passo para consultar, vai de guia.', recs:['curso','guia'] },
+    { label:'Tenho uma reforma e preciso do memorial', say:'Tenho o modelo em Word que eu uso nas reformas de apartamento. Já vem estruturado, é só adaptar.', recs:['memorial'] },
+    { label:'Quero organizar as finanças do escritório', say:'A planilha é o material mais vendido daqui: financeiro, propostas e contratos num lugar só.', recs:['planilha'] }
+  ];
+  var chat = document.getElementById('chat');
+  function el(tag, cls, html){ var e=document.createElement(tag); if(cls) e.className=cls; if(html!=null) e.innerHTML=html; return e; }
+  function add(node){ chat.appendChild(node); return node; }
+  function botSay(text, cb){
+    var t = add(el('div','msg bot','<span class="typing"><i></i><i></i><i></i></span>'));
+    t.style.padding='0';
+    setTimeout(function(){ t.style.padding=''; t.textContent=text; if(cb) cb(); }, 700);
+  }
+  function rec(key){
+    var p=P[key], a=el('a','rec');
+    a.href=p.url; if(p.ext){ a.target='_blank'; a.rel='noopener'; }
+    a.innerHTML='<img src="'+p.img+'" alt=""><div><strong>'+p.t+'</strong><span>'+p.cta+'</span></div>';
+    add(a);
+  }
+  function options(){
+    var box = add(el('div','opts'));
+    FLOW.forEach(function(f){
+      var b = el('button','opt'); b.type='button'; b.textContent=f.label;
+      b.onclick=function(){
+        box.remove();
+        add(el('div','msg me')).textContent=f.label;
+        botSay(f.say, function(){
+          f.recs.forEach(rec);
+          var r = add(el('button','restart','Escolher outra situação')); r.type='button';
+          r.onclick=function(){ start(true); };
+        });
+      };
+      box.appendChild(b);
+    });
+  }
+  function start(again){
+    chat.innerHTML='';
+    botSay(again ? 'Claro! Qual dessas é a sua situação?' : 'Oi! Sou o Guilherme 👋 Me conta: qual dessas frases mais parece com o seu momento?', options);
+  }
+  start(false);
+})();
+</script>
 </body>
 </html>
