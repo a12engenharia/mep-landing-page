@@ -1,8 +1,8 @@
-// Envia os formulários de lista de espera (MEP e Comunidade PP) para o Supabase.
-// A tabela public.lista_espera aceita apenas INSERT anônimo (RLS); ninguém consegue ler pelo site.
+// Envia os formulários de lista de espera (MEP e Comunidade PP) para a Planilha Google
+// "Lista de espera do site (MEP e Comunidade PP)", através de um Apps Script publicado como app da Web.
 (function(){
-  var URL = 'https://rybziuunmcxvlmxqalgr.supabase.co/rest/v1/lista_espera';
-  var KEY = 'sb_publishable_5hn-1TLIJ-MPRQ9PU3ubPw_RAMs8E6-';
+  // TODO: colar aqui a URL do app da Web do Apps Script (termina em /exec)
+  var SCRIPT_URL = '';
 
   function origem(){
     var p = new URLSearchParams(location.search);
@@ -20,27 +20,22 @@
       var f = new FormData(form);
       var body = {
         lista: form.getAttribute('data-lista'),
-        nome: (f.get('nome') || '').trim(),
-        email: (f.get('email') || '').trim().toLowerCase(),
-        whatsapp: (f.get('whatsapp') || '').replace(/[^\d+]/g, '') || null,
-        profissao: f.get('profissao') || null,
-        momento: f.get('momento') || null,
+        nome: (f.get('nome') || '').trim().slice(0,120),
+        email: (f.get('email') || '').trim().toLowerCase().slice(0,200),
+        whatsapp: (f.get('whatsapp') || '').replace(/\D/g, '').slice(0,15),
+        profissao: f.get('profissao') || '',
+        momento: f.get('momento') || '',
         origem: origem()
       };
-      if (body.whatsapp && body.whatsapp.length < 8) body.whatsapp = null;
       btn.disabled = true; err.style.display = 'none';
-      fetch(URL, {
-        method:'POST',
-        headers:{ 'apikey':KEY, 'Content-Type':'application/json', 'Prefer':'return=minimal' },
-        body: JSON.stringify(body)
-      }).then(function(r){
-        if (!r.ok) throw new Error(r.status);
-        wrap.classList.add('done');
-        if (window.fbq) try{ fbq('track','Lead'); }catch(_){}
-      }).catch(function(){
-        err.style.display = 'block';
-        btn.disabled = false;
-      });
+      if (!SCRIPT_URL){ err.style.display = 'block'; btn.disabled = false; return; }
+      // text/plain evita a checagem de CORS; o Apps Script lê o JSON do corpo.
+      fetch(SCRIPT_URL, { method:'POST', mode:'no-cors', headers:{ 'Content-Type':'text/plain;charset=utf-8' }, body: JSON.stringify(body) })
+        .then(function(){
+          wrap.classList.add('done');
+          if (window.fbq) try{ fbq('track','Lead'); }catch(_){}
+        })
+        .catch(function(){ err.style.display = 'block'; btn.disabled = false; });
     });
   });
 })();
